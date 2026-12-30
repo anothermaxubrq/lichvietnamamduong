@@ -9,7 +9,9 @@ struct BlocScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     /// Tờ hôm qua đang chờ tự tay xé, trước 8 giờ sáng.
     @State private var waiting: SolarDay?
-    @AppStorage(Design.key, store: BlocStore().defaults) private var design = Design.moc
+    @AppStorage(Design.key, store: BlocStore().defaults) private var chosen = Design.moc
+    /// Bộ bán thêm mà chưa mua, hay đã hoàn tiền, thì dùng bộ đi kèm app, giống như widget.
+    private var design: Design { SkinStore.shared.isUsable(chosen) ? chosen : .moc }
     @AppStorage(HolidaySet.key, store: BlocStore().defaults) private var holidaySets = ""
     @AppStorage(Rituals.key, store: BlocStore().defaults) private var rituals = ""
     @AppStorage(ReminderPrefs.key, store: BlocStore().defaults) private var reminders = ""
@@ -86,7 +88,7 @@ struct BlocScreen: View {
         }
         .fullScreenCover(isPresented: $isPlaying, onDismiss: refresh) { PlayScreen(range: store.scraps(), design: design) }
         .sheet(isPresented: $showsMonth) { MonthSheet(selected: $top) }
-        .sheet(isPresented: $showsSettings, onDismiss: refresh) { SettingsView(store: store, design: $design, holidaySets: $holidaySets, rituals: $rituals, personal: $personal) }
+        .sheet(isPresented: $showsSettings, onDismiss: refresh) { SettingsView(store: store, design: Binding { design } set: { chosen = $0 }, holidaySets: $holidaySets, rituals: $rituals, personal: $personal) }
     }
 
     private func refresh() {

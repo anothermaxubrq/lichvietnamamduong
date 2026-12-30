@@ -185,18 +185,13 @@ struct PaperSkin {
     }
 }
 
-/// Mặt sau tờ lịch: giấy trắng, mực mặt trước hằn qua mờ mờ, ngược chiều.
+/// Mặt sau tờ lịch: đúng màu giấy của tờ lịch, không in gì, giống nhau ở mọi thiết kế.
 struct SheetBack: View {
     var info: DayInfo
-    var design: Design
 
     var body: some View {
         ZStack {
             PaperBackground(seed: info.day.jdn + 1)
-            SheetFace(info: info, design: design)
-                .scaleEffect(x: -1)
-                .blur(radius: 0.8)
-                .opacity(0.09)
         }
         .accessibilityHidden(true)
     }

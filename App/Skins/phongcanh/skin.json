@@ -1,0 +1,166 @@
+{
+  "name": "Phong cảnh",
+  "productID": "com.maxubrq.lichvietamduong.skin.phongcanh",
+  "order": 0,
+  "tagline": "Mỗi tháng một cảnh, ba thiết kế.",
+  "samples": ["2027-01-01", "2027-02-06", "2027-05-19", "2027-09-15", "2027-11-20"],
+  "paper": "#FFFDF7",
+  "ink": "#C4161C",
+  "font": "serif",
+  "band": "ribbon",
+  "photo": { "page": [0, 0, 1, 0.6], "large": [0, 0, 1, 0.6], "medium": [0, 0, 0.5, 1], "small": [0, 0, 1, 1] },
+  "shade": { "anh-04": 0.62 },
+  "focus": { "anh-01": 0.66, "anh-02": 0.5, "anh-03": 0.33, "anh-04": 0.36, "anh-05": 0.42, "anh-06": 0.4, "anh-07": 0.52, "anh-08": 0.52, "anh-09": 0.5, "anh-10": 0.45, "anh-11": 0.4, "anh-12": 0.42, "anh": 0.4 },
+  "layout": {
+    "page": [
+      { "show": "strip", "box": [0, 0, 300, 27] },
+      { "show": "wish", "box": [60, 9, 180, 16], "size": 10.5, "color": "paper", "isUppercase": true },
+      { "show": "month", "box": [14, 32, 160, 20], "size": 14, "weight": "black", "color": "paper", "align": "leading", "hasShadow": true },
+      { "show": "year", "box": [206, 32, 80, 20], "size": 14, "weight": "black", "color": "paper", "align": "trailing", "hasShadow": true, "isCorner": true },
+      { "show": "day", "box": [30, 56, 240, 124], "size": 160, "sizeSingle": 166, "outline": "#FFFFFF" },
+      { "show": "rituals", "box": [20, 222, 260, 14], "size": 10, "color": "paper", "hasShadow": true },
+      { "show": "sash", "box": [42, 242, 216, 31] },
+      { "show": "weekday", "box": [78, 243, 82, 23], "size": 15, "weight": "black", "color": "paper", "isUppercase": true },
+      { "show": "weekdayEnglish", "box": [164, 243, 58, 23], "size": 11.5, "weight": "regular", "color": "paper", "isItalic": true, "align": "leading" },
+      { "show": "pillars", "box": [13, 281, 98, 72], "size": 9.4, "color": "#2B2422", "align": "leading" },
+      { "show": "lunarDay", "box": [112, 281, 76, 52], "size": 56, "weight": "black" },
+      { "show": "lunarMonth", "box": [109, 337, 82, 14], "size": 8.2, "color": "#2B2422" },
+      { "show": "almanac", "box": [199, 281, 90, 72], "size": 8.4, "color": "#2B2422", "align": "leading" },
+      { "show": "note", "box": [18, 356, 264, 32], "size": 10.5 },
+      { "show": "week", "box": [13, 392, 274, 23] }
+    ],
+    "large": [
+      { "show": "month", "box": [20, 18, 180, 22], "size": 16, "weight": "black", "color": "paper", "align": "leading", "hasShadow": true },
+      { "show": "year", "box": [244, 18, 100, 22], "size": 16, "weight": "black", "color": "paper", "align": "trailing", "hasShadow": true, "isCorner": true },
+      { "show": "day", "box": [62, 42, 240, 116], "size": 146, "sizeSingle": 154, "outline": "#FFFFFF" },
+      { "show": "sash", "box": [62, 210, 240, 34] },
+      { "show": "weekday", "box": [102, 211, 92, 26], "size": 16.5, "weight": "black", "color": "paper", "isUppercase": true },
+      { "show": "weekdayEnglish", "box": [198, 211, 60, 26], "size": 12, "weight": "regular", "color": "paper", "isItalic": true, "align": "leading" },
+      { "show": "pillars", "box": [18, 252, 118, 76], "size": 10.6, "color": "#2B2422", "align": "leading" },
+      { "show": "lunarDay", "box": [140, 252, 84, 56], "size": 58, "weight": "black" },
+      { "show": "lunarMonth", "box": [135, 311, 94, 15], "size": 9.2, "color": "#2B2422" },
+      { "show": "almanac", "box": [240, 252, 110, 76], "size": 9.6, "color": "#2B2422", "align": "leading" },
+      { "show": "note", "box": [26, 331, 312, 36], "size": 12 }
+    ],
+    "medium": [
+      { "show": "month", "box": [18, 13, 130, 17], "size": 12, "weight": "black", "color": "paper", "align": "leading", "hasShadow": true },
+      { "show": "day", "box": [10, 33, 162, 86], "size": 106, "sizeSingle": 114, "outline": "#FFFFFF" },
+      { "show": "weekday", "box": [194, 16, 100, 20], "size": 14, "weight": "black", "isUppercase": true, "align": "leading" },
+      { "show": "rituals", "box": [322, 16, 26, 20], "size": 12, "isCorner": true },
+      { "show": "lunarDay", "box": [192, 42, 62, 42], "size": 46, "weight": "black", "align": "leading" },
+      { "show": "lunarMonth", "box": [194, 88, 154, 15], "size": 11, "color": "#2B2422", "align": "leading" },
+      { "show": "canChiDay", "box": [258, 44, 92, 16], "size": 10.5, "color": "#2B2422", "align": "leading" },
+      { "show": "canChiYear", "box": [258, 62, 92, 16], "size": 10.5, "color": "#2B2422", "align": "leading" },
+      { "show": "note", "box": [194, 109, 154, 44], "size": 11, "align": "leading" }
+    ],
+    "small": [
+      { "show": "weekday", "box": [16, 14, 84, 18], "size": 13, "weight": "black", "color": "paper", "align": "leading", "hasShadow": true },
+      { "show": "monthShort", "box": [104, 14, 50, 18], "size": 13, "weight": "black", "color": "paper", "align": "trailing", "hasShadow": true, "isCorner": true },
+      { "show": "day", "box": [12, 38, 146, 74], "size": 88, "sizeSingle": 98, "outline": "#FFFFFF" },
+      { "show": "lunarDate", "box": [16, 117, 124, 16], "size": 12, "weight": "black", "color": "paper", "align": "leading", "hasShadow": true },
+      { "show": "rituals", "box": [138, 117, 20, 16], "size": 11, "color": "paper", "hasShadow": true },
+      { "show": "note", "box": [16, 134, 138, 20], "size": 11, "color": "paper", "align": "leading", "hasShadow": true }
+    ]
+  },
+  "months": ["#B03A63", "#946200", "#4E6B3A", "#B5301F", "#B02F78", "#0E7490", "#0F766E", "#1F7A3D", "#9A6200", "#B45309", "#8B3F7A", "#2F6B2F"],
+  "variants": [
+    { "look": "Bloc" },
+    {
+      "id": "tranvien", "look": "Tràn viền",
+      "paper": "#22312C", "ink": "#FFFFFF", "tone": "month", "band": "pill",
+      "photo": { "page": [0, 0, 1, 1], "large": [0, 0, 1, 1], "medium": [0, 0, 1, 1], "small": [0, 0, 1, 1] },
+      "veil": [0.46, 0.5, 0.7, 0.52],
+      "focus": { "anh-01": 0.8, "anh-02": 0.5, "anh-03": 0.25, "anh-04": 0.29, "anh-05": 0.58, "anh-06": 0.3, "anh-07": 0.48, "anh-08": 0.52, "anh-09": 0.6, "anh-10": 0.36, "anh-11": 0.55, "anh-12": 0.7, "anh": 0.3 },
+      "layout": {
+        "page": [
+          {"show": "weekday", "box": [20, 22, 150, 22], "size": 16, "weight": "black", "align": "leading", "hasShadow": true},
+          {"show": "monthYear", "box": [160, 22, 120, 22], "size": 13, "align": "trailing", "isCorner": true, "hasShadow": true},
+          {"show": "day", "box": [20, 62, 260, 130], "size": 172, "sizeSingle": 184, "weight": "regular", "hasShadow": true},
+          {"show": "rituals", "box": [20, 300, 260, 14], "size": 10, "hasShadow": true},
+          {"show": "rule", "box": [130, 320, 40, 1]},
+          {"show": "lunarDate", "box": [20, 326, 260, 24], "size": 19, "hasShadow": true},
+          {"show": "canChi", "box": [20, 350, 260, 16], "size": 11.5, "weight": "regular", "hasShadow": true},
+          {"show": "note", "box": [20, 372, 260, 38], "size": 11, "hasShadow": true}
+        ],
+        "large": [
+          {"show": "weekday", "box": [24, 20, 170, 24], "size": 18, "weight": "black", "align": "leading", "hasShadow": true},
+          {"show": "monthYear", "box": [210, 20, 130, 24], "size": 14.5, "align": "trailing", "isCorner": true, "hasShadow": true},
+          {"show": "day", "box": [52, 56, 260, 122], "size": 160, "sizeSingle": 172, "weight": "regular", "hasShadow": true},
+          {"show": "rule", "box": [162, 276, 40, 1]},
+          {"show": "lunarDate", "box": [24, 282, 316, 26], "size": 20, "hasShadow": true},
+          {"show": "canChi", "box": [24, 307, 316, 17], "size": 12.5, "weight": "regular", "hasShadow": true},
+          {"show": "note", "box": [24, 327, 316, 38], "size": 12, "hasShadow": true}
+        ],
+        "medium": [
+          {"show": "day", "box": [16, 32, 150, 96], "size": 126, "sizeSingle": 134, "weight": "regular", "hasShadow": true},
+          {"show": "rule", "box": [176, 40, 1, 90]},
+          {"show": "weekday", "box": [190, 32, 130, 22], "size": 17, "weight": "black", "align": "leading", "hasShadow": true},
+          {"show": "rituals", "box": [322, 16, 26, 18], "size": 12, "isCorner": true, "hasShadow": true},
+          {"show": "monthYear", "box": [190, 55, 150, 16], "size": 12, "align": "leading", "hasShadow": true},
+          {"show": "lunarDate", "box": [190, 74, 158, 17], "size": 12.5, "align": "leading", "hasShadow": true},
+          {"show": "canChiDay", "box": [190, 91, 158, 15], "size": 10.5, "weight": "regular", "align": "leading", "hasShadow": true},
+          {"show": "note", "box": [190, 109, 158, 40], "size": 11, "align": "leading", "hasShadow": true}
+        ],
+        "small": [
+          {"show": "weekday", "box": [16, 14, 84, 18], "size": 13, "weight": "black", "align": "leading", "hasShadow": true},
+          {"show": "monthShort", "box": [104, 14, 50, 18], "size": 13, "align": "trailing", "isCorner": true, "hasShadow": true},
+          {"show": "day", "box": [12, 40, 146, 68], "size": 90, "sizeSingle": 98, "weight": "regular", "hasShadow": true},
+          {"show": "lunarDate", "box": [16, 117, 124, 16], "size": 12, "align": "leading", "hasShadow": true},
+          {"show": "rituals", "box": [138, 117, 20, 16], "size": 11, "hasShadow": true},
+          {"show": "note", "box": [16, 134, 138, 20], "size": 11, "align": "leading", "hasShadow": true}
+        ]
+      }
+    },
+    {
+      "id": "buuthiep", "look": "Bưu thiếp",
+      "paper": "#FBF5E6", "ink": "month", "tone": "month", "band": "box", "isFramed": true,
+      "photo": { "page": [0.06, 0.047, 0.88, 0.47], "large": [0.05, 0.05, 0.9, 0.5], "medium": [0.035, 0.08, 0.5, 0.84], "small": [0.07, 0.07, 0.86, 0.385] },
+      "veil": [0, 0.1, 0, 0.9],
+      "layout": {
+        "page": [
+          {"show": "postmark", "box": [158, 200, 78, 40]},
+          {"show": "stamp", "box": [222, 192, 50, 60]},
+          {"show": "lunarDay", "box": [227, 197, 40, 50], "size": 25, "weight": "black", "color": "#FFFFFF"},
+          {"show": "day", "box": [18, 254, 132, 92], "size": 106, "sizeSingle": 122, "align": "leading"},
+          {"show": "rule", "box": [156, 264, 1, 82]},
+          {"show": "weekday", "box": [168, 260, 114, 24], "size": 18, "weight": "black", "align": "leading"},
+          {"show": "monthYear", "box": [168, 284, 114, 16], "size": 12, "color": "#2B2422", "align": "leading"},
+          {"show": "lunarDate", "box": [168, 302, 114, 15], "size": 11, "align": "leading"},
+          {"show": "canChiDay", "box": [168, 318, 114, 14], "size": 10.5, "weight": "regular", "color": "#2B2422", "align": "leading"},
+          {"show": "canChiYear", "box": [168, 333, 114, 14], "size": 10.5, "weight": "regular", "color": "#2B2422", "align": "leading"},
+          {"show": "note", "box": [18, 358, 264, 38], "size": 11.5},
+          {"show": "rituals", "box": [18, 402, 264, 14], "size": 10}
+        ],
+        "large": [
+          {"show": "postmark", "box": [208, 192, 84, 42]},
+          {"show": "stamp", "box": [280, 182, 50, 60]},
+          {"show": "lunarDay", "box": [285, 187, 40, 50], "size": 25, "weight": "black", "color": "#FFFFFF"},
+          {"show": "day", "box": [24, 240, 150, 84], "size": 104, "sizeSingle": 114, "align": "leading"},
+          {"show": "rule", "box": [178, 246, 1, 78]},
+          {"show": "weekday", "box": [192, 242, 150, 24], "size": 18, "weight": "black", "align": "leading"},
+          {"show": "monthYear", "box": [192, 266, 150, 16], "size": 12.5, "color": "#2B2422", "align": "leading"},
+          {"show": "lunarDate", "box": [192, 284, 150, 16], "size": 12, "align": "leading"},
+          {"show": "canChi", "box": [192, 302, 150, 15], "size": 11, "weight": "regular", "color": "#2B2422", "align": "leading"},
+          {"show": "note", "box": [24, 330, 316, 36], "size": 12}
+        ],
+        "medium": [
+          {"show": "stamp", "box": [312, 16, 36, 43], "isCorner": true},
+          {"show": "lunarDay", "box": [316, 20, 28, 35], "size": 18, "weight": "black", "color": "#FFFFFF", "isCorner": true},
+          {"show": "weekday", "box": [206, 14, 98, 18], "size": 14, "weight": "black", "align": "leading"},
+          {"show": "day", "box": [206, 36, 96, 56], "size": 74, "sizeSingle": 78, "align": "leading"},
+          {"show": "monthShort", "box": [312, 74, 40, 16], "size": 12, "color": "#2B2422"},
+          {"show": "lunarDate", "box": [206, 98, 146, 16], "size": 12, "align": "leading"},
+          {"show": "note", "box": [206, 116, 146, 40], "size": 11, "align": "leading"}
+        ],
+        "small": [
+          {"show": "day", "box": [14, 88, 74, 40], "size": 54, "sizeSingle": 56, "align": "leading"},
+          {"show": "weekday", "box": [90, 88, 68, 18], "size": 13, "weight": "black", "align": "leading"},
+          {"show": "monthShort", "box": [90, 107, 48, 16], "size": 11.5, "color": "#2B2422", "align": "leading"},
+          {"show": "rituals", "box": [138, 107, 20, 16], "size": 10},
+          {"show": "lunarDate", "box": [14, 131, 142, 13], "size": 10.5, "color": "#2B2422", "align": "leading"},
+          {"show": "note", "box": [14, 145, 142, 16], "size": 9.5, "align": "leading"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import PencilKit
 import SwiftUI
 
-private enum Pen {
+enum Pen {
     static let inks: [(name: String, color: Color)] = [
         ("Mực xanh", Color(red: 0.10, green: 0.20, blue: 0.52)), ("Mực đen", Color(red: 0.13, green: 0.12, blue: 0.12)), ("Mực đỏ", .inks[0]),
     ]
@@ -48,6 +48,7 @@ struct BackWriter: View {
     var store: BackNotes
     var onClose: () -> Void
 
+    private let life: SheetLife
     @State private var text: String
     @State private var drawing: PKDrawing
     @State private var isDrawing = false
@@ -65,6 +66,7 @@ struct BackWriter: View {
         self.design = design
         self.store = store
         self.onClose = onClose
+        life = store.life(info.day)
         _text = State(initialValue: store.text(info.day))
         _drawing = State(initialValue: store.drawing(info.day).flatMap { try? PKDrawing(data: $0) } ?? PKDrawing())
     }
@@ -120,7 +122,8 @@ struct BackWriter: View {
                 .rotation3DEffect(.degrees(isFlipped ? 0 : 180), axis: (0, 1, 0), perspective: 0.4)
                 .modifier(ShownAfterHalf(turn: isFlipped ? 1 : 0, isBack: true))
             SheetFace(info: info, design: design)
-                .background { PaperBackground(seed: info.day.jdn) }
+                .background { SheetPaper(info: info, design: design) }
+                .overlay { PaperWear(life: life, seed: info.day.jdn) }
                 .clipShape(TornSheet(seed: info.day.jdn, depth: 5))
                 .rotation3DEffect(.degrees(isFlipped ? -180 : 0), axis: (0, 1, 0), perspective: 0.4)
                 .modifier(ShownAfterHalf(turn: isFlipped ? 1 : 0, isBack: false))
@@ -134,7 +137,8 @@ struct BackWriter: View {
     private func page(width: CGFloat, height: CGFloat, visible: CGFloat) -> some View {
         let margin = Pen.margin(width)
         return ZStack(alignment: .topLeading) {
-            SheetBack(info: info, design: design)
+            SheetBack(info: info)
+            PaperWear(life: life, seed: info.day.jdn, isBack: true)
             if text.isEmpty && drawing.strokes.isEmpty && !isDrawing {
                 Text("Viết gì đó vào đây").font(Pen.font(width)).foregroundStyle(Pen.inks[0].color.opacity(0.35))
                     .padding(.horizontal, margin + 5).padding(.vertical, margin + 8)

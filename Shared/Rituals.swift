@@ -172,7 +172,7 @@ struct RitualMark: View {
                         }
                     }
                 }
-                .font(.system(size: fontSize, weight: .bold, design: design == .khoi ? .default : .serif))
+                .font(design.font(fontSize, .bold))
                 .lineLimit(1)
                 .fixedSize()
             } else {

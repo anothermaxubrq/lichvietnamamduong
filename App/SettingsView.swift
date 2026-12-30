@@ -9,6 +9,7 @@ struct SettingsView: View {
     @Binding var personal: [PersonalDay]
     @AppStorage(ReminderPrefs.key, store: BlocStore().defaults) private var reminders = ""
     @State private var byHand: Bool
+    @State private var detent = PresentationDetent.medium
     @Environment(\.dismiss) private var dismiss
 
     init(store: BlocStore, design: Binding<Design>, holidaySets: Binding<String>, rituals: Binding<String>, personal: Binding<[PersonalDay]>) {
@@ -24,11 +25,16 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    DesignPicker(design: $design)
+                    DesignPicker(designs: design.set.designs, design: $design)
                 } header: {
-                    Text("Thiết kế")
+                    Text("Bộ đang dùng: \(design.set.name)")
                 } footer: {
                     Text("Widget đổi theo thiết kế bạn chọn.")
+                }
+                Section("Các bộ lịch") {
+                    ForEach(Design.sets) { item in
+                        NavigationLink { SetDetail(item: item, design: $design).onAppear { detent = .large } } label: { SetRow(item: item, isUsed: item == design.set) }
+                    }
                 }
                 Section {
                     Toggle("Tự tay xé mỗi sáng", isOn: $byHand)
@@ -82,7 +88,7 @@ struct SettingsView: View {
                 }
                 Section("Thông tin") {
                     Text("Tiếng xé giấy tắt khi iPhone ở chế độ im lặng.")
-                    Text("Âm lịch tính theo giờ Việt Nam (UTC+7). App chạy hoàn toàn trên máy, không thu thập dữ liệu.")
+                    Text("Âm lịch tính theo giờ Việt Nam (UTC+7). App chạy trên máy, không thu thập dữ liệu, chỉ cần mạng khi mua bộ thêm.")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -91,8 +97,9 @@ struct SettingsView: View {
             .toolbar { Button("Xong") { dismiss() } }
         }
         .tint(.ink)
+        .task { await SkinStore.shared.loadPrices() }
         .environment(\.colorScheme, .light)
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium, .large], selection: $detent)
         .presentationBackground { PaperBackground(seed: 3).ignoresSafeArea() }
         .onChange(of: byHand) { _, on in
             store.tearsByHand = on
@@ -121,25 +128,18 @@ struct SettingsView: View {
     }
 }
 
-private struct DesignPicker: View {
+/// Các thiết kế trong một bộ, chọn một.
+struct DesignPicker: View {
+    var designs: [Design]
     @Binding var design: Design
     private let info = DayInfo(SolarDay(.now))
 
     var body: some View {
         HStack(spacing: 14) {
-            ForEach(Design.allCases) { item in
+            ForEach(designs) { item in
                 Button { design = item } label: {
                     VStack(spacing: 8) {
-                        // Vẽ cỡ thật rồi thu nhỏ, để chữ xếp đúng như trên tờ lịch.
-                        GeometryReader { g in
-                            SheetFace(info: info, design: item)
-                                .background { PaperBackground(seed: 1) }
-                                .frame(width: 300, height: 426)
-                                .scaleEffect(g.size.width / 300, anchor: .topLeading)
-                        }
-                        .aspectRatio(300 / 426, contentMode: .fit)
-                            .compositingGroup()
-                            .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
+                        SheetThumb(info: info, design: item)
                             .padding(5)
                             .overlay {
                                 if item == design { RoundedRectangle(cornerRadius: 4).strokeBorder(info.ink, lineWidth: 2.5) }
@@ -166,7 +166,7 @@ private struct ReadingGuide: View {
         let info = DayInfo(SolarDay(.now))
         VStack(spacing: 18) {
             SheetFace(info: info, design: design)
-                .background { PaperBackground(seed: 1) }
+                .background { SheetPaper(info: info, design: design) }
                 .frame(width: 250, height: 355)
                 .compositingGroup()
                 .shadow(color: .black.opacity(0.3), radius: 4, y: 2)

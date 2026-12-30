@@ -39,6 +39,9 @@ private struct GameFrame<Scene: View>: View {
 struct TossGame: View {
     var skin: PaperSkin
     var seed: Int
+    /// Tờ đã vò từ trước thì cầm lên là ném được ngay.
+    var isCrumpled: Bool
+    var onCrumple: () -> Void
     var onClose: () -> Void
 
     @State private var squeeze = 0.0
@@ -71,7 +74,13 @@ struct TossGame: View {
         .onChange(of: toss.hits) { _, n in if n > 0 && !toss.isInside { PaperSound.floor.play() } }
         .onChange(of: toss.isInside) { _, isIn in if isIn { PaperSound.basket.play() } }
         .onChange(of: toss.phase) { _, phase in settle(phase) }
-        .onAppear { PaperSound.warmUp(.crumple, .launch, .basket, .floor) }
+        .onAppear {
+            PaperSound.warmUp(.crumple, .launch, .basket, .floor)
+            if isCrumpled && ball == nil {
+                squeeze = 1
+                roll()
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: ball == nil ? "Vò tờ giấy" : "Ném") {
             if ball == nil { crumple(by: 1) } else { toss.launch(right: 0, up: 2) }
@@ -126,8 +135,14 @@ struct TossGame: View {
             PaperSound.crumple.play()
             crunches += 1
         }
+        // Mới nhúc nhích thì giấy còn phẳng lại được, quá chừng này là nhàu hẳn.
+        if next >= 0.25 && squeeze < 0.25 { onCrumple() }
         squeeze = next
-        guard squeeze == 1 else { return }
+        if squeeze == 1 { roll() }
+    }
+
+    /// Vo tròn: chụp cục giấy thành một ảnh để ném cho nhẹ.
+    private func roll() {
         let faces = PaperMesh.crumpled(1, seed: seed)
         let renderer = ImageRenderer(content: Canvas { ctx, _ in
             skin.draw(faces, center: CGPoint(x: 110, y: 110), width: 380, in: ctx)
@@ -265,6 +280,9 @@ struct TossGame: View {
 /// Vuốt để gấp từng nếp, rồi phóng xem bay được bao xa.
 struct PlaneGame: View {
     var skin: PaperSkin
+    /// Tờ đã gấp từ trước thì phóng được ngay.
+    var isFolded: Bool
+    var onFold: () -> Void
     var onClose: () -> Void
 
     @State private var progress = 0.0
@@ -295,7 +313,13 @@ struct PlaneGame: View {
             guard landed == true, let glide else { return }
             best = max(best, (glide.distance * 10).rounded() / 10)
         }
-        .onAppear { PaperSound.warmUp(.crease, .launch) }
+        .onAppear {
+            PaperSound.warmUp(.crease, .launch)
+            if isFolded && step == 0 {
+                step = PaperMesh.foldSteps + 1
+                progress = Double(step)
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: isReady ? "Phóng" : "Gấp bước tiếp") {
             if isReady { launch(power: 0.5, angle: 0.3) } else { fold() }
@@ -338,6 +362,7 @@ struct PlaneGame: View {
         PaperSound.crease.play()
         folds += 1
         step += 1
+        if step == PaperMesh.foldSteps { onFold() }
         withAnimation(.easeInOut(duration: 0.38)) { progress = Double(step) } completion: {
             guard step == PaperMesh.foldSteps else { return }
             withAnimation(.easeInOut(duration: 0.6)) {

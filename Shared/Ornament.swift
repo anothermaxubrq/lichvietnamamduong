@@ -74,8 +74,8 @@ struct LiftedCorner: View {
                                                         startPoint: UnitPoint(x: 0.48, y: 0.48), endPoint: UnitPoint(x: 0.85, y: 0.85)))
             Triangle(isLower: false)
                 .fill(LinearGradient(stops: [
-                    .init(color: Color(red: 0.97, green: 0.95, blue: 0.91), location: 0),
-                    .init(color: Color(red: 0.93, green: 0.90, blue: 0.84), location: 0.55),
+                    .init(color: .paper, location: 0),
+                    .init(color: Color(red: 0.92, green: 0.895, blue: 0.835), location: 0.55),
                     .init(color: .white, location: 0.8),
                     .init(color: Color(red: 0.80, green: 0.76, blue: 0.68), location: 1),
                 ], startPoint: .topLeading, endPoint: .center))

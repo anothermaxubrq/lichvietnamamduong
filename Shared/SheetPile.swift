@@ -23,7 +23,7 @@ struct SheetPile: View {
                 SheetTile(info: info, design: design, size: size,
                           isWaiting: isTorn ? tearsByHand : isWaiting && !isNext,
                           isLifted: isTorn || isLifted, showsPaper: showsPaper)
-                    .modifier(RolledUp(isOpen: isPeeking && !isTorn && !isNext, label: "Ngày mai", ink: DayInfo(top.day + 1).ink))
+                    .modifier(RolledUp(isOpen: isPeeking && !isTorn && !isNext, label: "Ngày mai", ink: design.tone(DayInfo(top.day + 1))))
                     // Lùi xuống một chút để màu mực không lộ qua mép xé của tờ trên.
                     .padding(.top, !isNext ? 0 : isPeeking ? RolledUp.thickness - 4 : 5)
                     // Không có nền giấy che thì giấu tờ dưới đi.
@@ -72,8 +72,8 @@ private struct RolledUp: ViewModifier {
             .background {
                 LinearGradient(stops: [
                     .init(color: Color(red: 0.80, green: 0.76, blue: 0.68), location: 0),
-                    .init(color: Color(red: 0.97, green: 0.95, blue: 0.91), location: 0.35),
-                    .init(color: Color(red: 0.93, green: 0.90, blue: 0.84), location: 0.7),
+                    .init(color: .paper, location: 0.35),
+                    .init(color: Color(red: 0.92, green: 0.895, blue: 0.835), location: 0.7),
                     .init(color: Color(red: 0.70, green: 0.65, blue: 0.56), location: 1),
                 ], startPoint: .top, endPoint: .bottom)
                 .shadow(color: .black.opacity(0.4), radius: 4, y: 3)

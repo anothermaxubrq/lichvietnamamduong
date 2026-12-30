@@ -52,16 +52,16 @@ struct BlocView: View {
     private func sheet(_ day: SolarDay, page: CGRect, size: CGSize, isWaiting: Bool = false) -> some View {
         let info = DayInfo(day)
         return SheetFace(info: info, design: design, hidesCorner: isWaiting)
-            .background { PaperBackground(seed: day.jdn) }
+            .background { SheetPaper(info: info, design: design) }
             .overlay(alignment: .topTrailing) {
                 if isWaiting {
-                    CornerTag(text: "Hôm qua", ink: info.ink, onInk: design.hasInkCorner(.page))
+                    CornerTag(text: "Hôm qua", ink: design.ink(info), paper: design.paper(info), onInk: design.hasInkCorner(.page))
                         .scaleEffect(1.15, anchor: .topTrailing)
                 }
             }
             .overlay(alignment: .bottomTrailing) {
                 // Góc vểnh sẵn để mời xé; nắm vào rồi thì nhường cho nếp cuộn theo ngón tay.
-                if isWaiting && grip == nil && !isTearing { LiftedCorner(size: 84, label: "Xé", ink: info.ink) }
+                if isWaiting && grip == nil && !isTearing { LiftedCorner(size: 84, label: "Xé", ink: design.tone(info)) }
             }
             .clipShape(TornSheet(seed: day.jdn, depth: 5))
             .frame(width: page.width, height: page.height)
@@ -247,7 +247,7 @@ private struct SheetPose: ViewModifier, Animatable {
                     .clipShape(HalfPlane(fold: fold, keepsLifted: true, isActive: true))
                     .mask { Rectangle().frame(width: page.width, height: page.height).position(x: page.midX, y: page.midY) }
                 content
-                    .overlay { Color(red: 0.93, green: 0.905, blue: 0.85).opacity(0.86) }
+                    .overlay { Color.paper }
                     .overlay {
                         fold.gradient([
                             .init(color: .black.opacity(0.34), location: 0),

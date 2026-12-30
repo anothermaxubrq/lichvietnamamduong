@@ -1,7 +1,8 @@
 """Dựng thử tiếng vò, rơi, gấp và phóng từ chất giấy trong các bản xé Max tự thu (Tools/ThuAm).
 Chạy từ thư mục gốc của dự án: python3 Tools/tieng-giay.py
 Muốn thay bằng tiếng thu thật: chép đè App/Sounds/<tên><số>.wav, thêm bao nhiêu bản cũng được, đánh số từ 1.
-  vo = vò giấy, sot = rơi vào sọt, roi = rơi xuống sàn, gap = gấp một nếp, phong = phóng máy bay"""
+  vo = vò giấy, sot = rơi vào sọt, roi = rơi xuống sàn, gap = gấp một nếp, phong = phóng máy bay,
+  viet = nét bút trên giấy"""
 import array, math, os, random, re, subprocess, tempfile
 
 RATE = 44100
@@ -104,3 +105,12 @@ for i in range(1, 4): save(f"sot{i}", basket(), 4200, -28)
 for i in range(1, 3): save(f"roi{i}", floor(), 3200, -31)
 for i in range(1, 4): save(f"gap{i}", crease(), 5500, -30)
 for i in range(1, 3): save(f"phong{i}", throw(), 2600, -31)
+
+def pen():
+    """Hai nét bút ngắn, nét sau nhẹ hơn."""
+    out = blank(.34)
+    swish(out, 0, .13, 1, random.uniform(.85, 1.05), .4)
+    swish(out, .16, .14, .8, random.uniform(.9, 1.1), .4)
+    return out
+
+for i in range(1, 5): save(f"viet{i}", pen(), 3800, -34)

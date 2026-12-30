@@ -16,11 +16,11 @@ struct NoteLine: View {
         let countdowns = isYesterday ? [] : info.countdowns
         VStack(alignment: alignment == .center ? .center : .leading, spacing: fontSize * 0.45) {
             if let holiday = info.holiday {
-                HolidayBand(text: holiday, design: design, fontSize: fontSize, ink: info.ink)
+                HolidayBand(text: holiday, design: design, fontSize: fontSize, ink: design.ink(info), paper: design.bandPaper(info))
             } else if let event = info.event {
                 Text(event).font(font(.bold))
-            } else if countdowns.isEmpty || (showsBoth && countdowns.count == 1) {
-                Text(info.saying.text).font(font(design == .khoi ? .semibold : .regular)).italic(design != .khoi)
+            } else if countdowns.isEmpty || (showsBoth && countdowns.count == 1 && !(isTight && info.saying.text.contains("\n"))) {
+                Text(info.saying.text).font(font(design == .khoi ? .semibold : .regular)).italic(design != .khoi && design.skin?.spec.fonts == nil)
                     .lineLimit(lines)
             }
             if showsBoth || info.event == nil {
@@ -34,8 +34,11 @@ struct NoteLine: View {
         .minimumScaleFactor(0.65)
     }
 
+    /// Khung ghi chú của skin chỉ đủ hai dòng, nên câu ca dao hai dòng nhường chỗ cho dòng đếm ngược.
+    private var isTight: Bool { if case .skin = design { true } else { false } }
+
     private func font(_ weight: Font.Weight, scale: CGFloat = 1) -> Font {
-        .system(size: fontSize * scale, weight: weight, design: design == .khoi ? .default : .serif)
+        design.font(fontSize * scale, weight)
     }
 }
 
@@ -45,22 +48,25 @@ struct HolidayBand: View {
     var design: Design
     var fontSize: CGFloat
     var ink: Color
+    var paper: Color?
     var lines = 2
 
     var body: some View {
         Text(text)
-            .font(.system(size: fontSize, weight: design == .khoi ? .black : .bold, design: design == .khoi ? .default : .serif))
+            .font(design.font(fontSize, design == .khoi ? .black : .bold))
             .lineLimit(lines)
             .minimumScaleFactor(0.65)
             .multilineTextAlignment(.center)
             .padding(.horizontal, fontSize * (design == .khoi ? 0.6 : 1.1))
             .padding(.vertical, fontSize * 0.28)
-            .blendMode(.destinationOut)
+            // Trên ảnh thì chữ in màu giấy, vì khoét thủng sẽ lộ ảnh bên dưới.
+            .foregroundStyle(paper ?? .black)
+            .blendMode(paper == nil ? .destinationOut : .normal)
             .background {
-                switch design {
-                case .moc: Ribbon().fill(ink)
-                case .khoi: Rectangle().fill(ink)
-                case .trang: RoundedRectangle(cornerRadius: fontSize).fill(ink)
+                switch design.skin?.spec.band ?? (design == .khoi ? "box" : design == .trang ? "pill" : "ribbon") {
+                case "box": Rectangle().fill(ink)
+                case "pill": RoundedRectangle(cornerRadius: fontSize).fill(ink)
+                default: Ribbon().fill(ink)
                 }
             }
             .compositingGroup()
@@ -93,10 +99,10 @@ struct SmallNote: View {
 
     var body: some View {
         if let holiday = info.holidayShort {
-            HolidayBand(text: holiday, design: design, fontSize: fontSize, ink: info.ink, lines: 1)
+            HolidayBand(text: holiday, design: design, fontSize: fontSize, ink: design.ink(info), paper: design.bandPaper(info), lines: 1)
         } else if let countdown = info.countdownShort {
             Text(countdown)
-                .font(.system(size: fontSize, weight: .bold, design: design == .khoi ? .default : .serif))
+                .font(design.font(fontSize, .bold))
                 .lineLimit(1).minimumScaleFactor(0.65)
         }
     }

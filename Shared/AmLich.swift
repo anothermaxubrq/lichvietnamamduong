@@ -98,6 +98,9 @@ enum AmLich {
         return before == after ? nil : after
     }
 
+    /// Tiết khí của một ngày; ngày chuyển tiết thì tính tiết mới.
+    static func solarTerm(on jdn: Int) -> Int { termIndex(atStartOf: jdn + 1) }
+
     // MARK: Thiên văn
 
     private static func termIndex(atStartOf jdn: Int) -> Int {

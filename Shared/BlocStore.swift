@@ -3,7 +3,7 @@ import Foundation
 /// Trạng thái dùng chung giữa app và widget: tờ nào đang nằm trên cùng, có đang được nhấc lên không.
 /// Chỉ xé được tờ đã qua. Tờ hôm nay thì giở lên xem ngày mai rồi nằm xuống lại.
 struct BlocStore {
-    static let group = "group.com.maxubrq.lichviet"
+    static let group = "group.com.maxubrq.lichvietamduong"
     /// Tờ giấy trên widget được nhấc lên chừng này giây, không chạm tiếp thì tự nằm xuống.
     static let liftDuration: TimeInterval = 15
     /// Tự tay xé: tờ hôm qua nằm lại tới giờ này buổi sáng.
@@ -16,8 +16,17 @@ struct BlocStore {
     }
 
     var design: Design {
-        get { defaults.string(forKey: Design.key).flatMap(Design.init) ?? .moc }
+        get {
+            let design = defaults.string(forKey: Design.key).flatMap(Design.init) ?? .moc
+            return design.isUsable(owned: ownedSkins) ? design : .moc
+        }
         nonmutating set { defaults.set(newValue.rawValue, forKey: Design.key) }
+    }
+
+    /// Các bộ bán thêm đã mua, chép từ App Store để widget đọc được.
+    var ownedSkins: Set<String> {
+        get { Set(defaults.stringArray(forKey: "ownedSkins") ?? []) }
+        nonmutating set { defaults.set(newValue.sorted(), forKey: "ownedSkins") }
     }
 
     /// Bật (mặc định): qua nửa đêm tờ hôm qua vẫn nằm đó cho người dùng tự xé; tới 8 giờ sáng thì tự sang hôm nay.

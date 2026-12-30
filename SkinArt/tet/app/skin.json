@@ -1,0 +1,61 @@
+{
+  "name": "Tết Đinh Mùi",
+  "productID": "com.maxubrq.lichvietamduong.skin.tet",
+  "order": 1,
+  "tagline": "Giấy điều, nhũ vàng, hoa bốn mùa.",
+  "samples": ["2027-02-06", "2027-02-23", "2027-06-14", "2027-09-16"],
+  "paper": "weekday",
+  "ink": "#FAD680",
+  "redOnTet": true,
+  "tintsArt": true,
+  "font": "serif",
+  "band": "ribbon",
+  "layout": {
+    "page": [
+      { "show": "month", "box": [27, 24, 150, 20], "size": 15, "align": "leading" },
+      { "show": "year", "box": [193, 24, 80, 20], "size": 15, "align": "trailing", "isCorner": true },
+      { "show": "plate", "box": [20, 53, 44, 272] },
+      { "show": "lunarDate", "box": [20, 53, 44, 272], "size": 11.2, "weight": "black", "color": "paper", "isVertical": true },
+      { "show": "plate", "box": [236, 53, 44, 272] },
+      { "show": "canChi", "box": [236, 53, 44, 272], "size": 11.2, "weight": "black", "color": "paper", "isVertical": true },
+      { "show": "day", "box": [70, 78, 160, 108], "size": 128, "sizeSingle": 150 },
+      { "show": "weekday", "box": [70, 210, 160, 32], "size": 25, "weight": "black" },
+      { "show": "figure", "box": [71, 247, 158, 78] },
+      { "show": "note", "box": [30, 335, 240, 46], "size": 12.5 },
+      { "show": "rituals", "box": [30, 388, 240, 16], "size": 10.5 },
+      { "show": "seal", "box": [139, 385, 22, 22] }
+    ],
+    "large": [
+      { "show": "month", "box": [32, 28, 190, 24], "size": 18, "align": "leading" },
+      { "show": "year", "box": [242, 28, 90, 24], "size": 18, "align": "trailing", "isCorner": true },
+      { "show": "plate", "box": [25, 59, 52, 265] },
+      { "show": "lunarDate", "box": [25, 59, 52, 265], "size": 12.6, "weight": "black", "color": "paper", "isVertical": true },
+      { "show": "plate", "box": [287, 59, 52, 265] },
+      { "show": "canChi", "box": [287, 59, 52, 265], "size": 12.6, "weight": "black", "color": "paper", "isVertical": true },
+      { "show": "day", "box": [84, 84, 196, 112], "size": 141, "sizeSingle": 155 },
+      { "show": "weekday", "box": [84, 216, 196, 32], "size": 24, "weight": "black" },
+      { "show": "figure", "box": [92, 252, 180, 72] },
+      { "show": "note", "box": [34, 328, 296, 36], "size": 13.4 }
+    ],
+    "medium": [
+      { "show": "plate", "box": [20, 23, 45, 124] },
+      { "show": "lunarDate", "box": [20, 23, 45, 124], "size": 11.2, "weight": "black", "color": "paper", "isVertical": true },
+      { "show": "day", "box": [74, 36, 128, 78], "size": 103 },
+      { "show": "weekday", "box": [74, 126, 128, 22], "size": 16, "weight": "black" },
+      { "show": "monthYear", "box": [210, 22, 132, 18], "size": 13, "align": "leading", "isCorner": true },
+      { "show": "figure", "box": [210, 43, 132, 48] },
+      { "show": "canChiDay", "box": [210, 95, 110, 17], "size": 12, "align": "leading" },
+      { "show": "rituals", "box": [320, 95, 22, 17], "size": 12 },
+      { "show": "note", "box": [210, 114, 132, 34], "size": 11.6, "align": "leading" }
+    ],
+    "small": [
+      { "show": "weekday", "box": [20, 20, 80, 18], "size": 13, "weight": "black", "align": "leading" },
+      { "show": "monthShort", "box": [100, 20, 50, 18], "size": 13, "weight": "black", "align": "trailing", "isCorner": true },
+      { "show": "day", "box": [18, 50, 84, 58], "size": 68 },
+      { "show": "figure", "box": [109, 56, 42, 46] },
+      { "show": "lunarDate", "box": [20, 115, 130, 17], "size": 12, "weight": "black", "align": "leading" },
+      { "show": "rituals", "box": [130, 103, 22, 12], "size": 11 },
+      { "show": "note", "box": [20, 133, 130, 18], "size": 11.5 }
+    ]
+  }
+}

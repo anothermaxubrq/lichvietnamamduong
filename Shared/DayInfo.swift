@@ -67,6 +67,9 @@ struct DayInfo {
 
     // MARK: Ngày lễ và câu trích
 
+    /// Ba ngày Tết.
+    var isTet: Bool { lunar.month == 1 && !lunar.isLeap && lunar.day <= 3 }
+
     /// Ngày của người dùng đứng trước, rồi tới ngày lễ, sau cùng là những ngày lặp dày.
     private static func holidays(on day: SolarDay, _ lunar: LunarDay, _ sets: [HolidaySet], _ personal: [PersonalDay]) -> [Holiday] {
         let mine = personal.filter { $0.matches(day, lunar) }

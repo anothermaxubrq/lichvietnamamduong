@@ -467,14 +467,14 @@ struct ScrapTests {
     @Test func pileGrowsWithTears() {
         let s = store(), d = SolarDay(2027, 1, 10)
         s.startIfNeeded(now: at(d, 12))
-        // Hôm cài: chỉ có tờ tặng.
-        #expect(s.scraps(now: at(d, 12)) == (d - 1).jdn...(d - 1).jdn)
+        // Hôm cài: chỉ có bảy tờ tặng.
+        #expect(s.scraps(now: at(d, 12)) == (d - 7).jdn...(d - 1).jdn)
         // Sáng hôm sau chưa xé thì tờ hôm cài chưa rơi vào chồng; xé rồi, hoặc quá 8 giờ, thì có.
-        #expect(s.scraps(now: at(d + 1, 6)).count == 1)
-        #expect(s.scraps(now: at(d + 1, 9)) == (d - 1).jdn...d.jdn)
+        #expect(s.scraps(now: at(d + 1, 6)).count == 7)
+        #expect(s.scraps(now: at(d + 1, 9)) == (d - 7).jdn...d.jdn)
         s.reached(d + 1, now: at(d + 1, 6))
-        #expect(s.scraps(now: at(d + 1, 6)) == (d - 1).jdn...d.jdn)
-        #expect(s.scraps(now: at(d + 400, 12)).count == 401)
+        #expect(s.scraps(now: at(d + 1, 6)) == (d - 7).jdn...d.jdn)
+        #expect(s.scraps(now: at(d + 400, 12)).count == 407)
         // Vặn đồng hồ lùi cũng không hỏng.
         #expect(s.scraps(now: at(d - 9, 12)).count == 1)
     }
@@ -484,7 +484,7 @@ struct ScrapTests {
         let s = store(), d = SolarDay(2027, 1, 10)
         s.defaults.set(d.jdn, forKey: "sheet")
         s.startIfNeeded(now: at(d + 3, 12))
-        #expect(s.scraps(now: at(d + 3, 12)) == (d - 1).jdn...(d + 2).jdn)
+        #expect(s.scraps(now: at(d + 3, 12)) == (d - 7).jdn...(d + 2).jdn)
     }
 
     @Test func notes() throws {
@@ -551,5 +551,269 @@ struct ToyTests {
             }
             #expect(abs(area - PaperMesh.ratio) < 1e-6)
         }
+    }
+}
+
+struct CaroTests {
+    private func at(_ x: Int, _ y: Int) -> Int { y * CaroBoard.cols + x }
+
+    private func board(x: [Int], o: [Int]) -> CaroBoard {
+        var b = CaroBoard()
+        x.forEach { b.place($0, 1) }
+        o.forEach { b.place($0, 2) }
+        return b
+    }
+
+    @Test func rules() {
+        for (dx, dy) in [(1, 0), (0, 1), (1, 1), (1, -1)] {
+            let row = (-1...7).map { at(1 + $0 * dx, 7 + $0 * dy) }
+            let five = Array(row[1...5])
+            #expect(board(x: five, o: []).winner == 1)
+            #expect(board(x: five, o: [row[0]]).winner == 1)
+            // Chặn hai đầu thì năm không tính, sáu vẫn tính.
+            #expect(board(x: five, o: [row[0], row[6]]).winner == nil)
+            #expect(board(x: Array(row[1...6]), o: [row[0], row[7]]).winner == 1)
+            #expect(board(x: Array(row[1...4]), o: []).winner == nil)
+            #expect(Set(board(x: Array(row[1...6]), o: []).winningCells) == Set(row[1...6]))
+        }
+        // Mép giấy không phải quân chặn, và hàng không vắt sang dòng dưới.
+        #expect(board(x: (0..<5).map { at($0, 3) }, o: [at(5, 3)]).winner == 1)
+        #expect(board(x: (7..<12).map { at(0, 3) + $0 }, o: []).winner == nil)
+    }
+
+    /// Đi rồi đi lại thì điểm phải về đúng như cũ.
+    @Test func bookkeepingIsReversible() {
+        let moves = (0..<CaroBoard.count).shuffled()
+        var b = CaroBoard()
+        for (i, c) in moves.enumerated() { b.place(c, i % 2 + 1) }
+        for c in moves.dropFirst(20).reversed() { b.clear(c) }
+        let fresh = CaroBoard(moves: Array(moves.prefix(20)))
+        #expect(b.score == fresh.score && b.fours == fresh.fours && b.fives == fresh.fives && b.filled == 20)
+    }
+
+    @Test(arguments: [CaroMatch.Rival.gentle, .strong]) func botTakesWinsAndBlocks(rival: CaroMatch.Rival) {
+        let four = (2..<6).map { at($0, 6) }
+        #expect([at(1, 6), at(6, 6)].contains(CaroBot.move(on: board(x: four, o: []), side: 1, rival: rival)))
+        #expect(CaroBot.move(on: board(x: four, o: [at(1, 6)]), side: 2, rival: rival) == at(6, 6))
+    }
+
+    @Test func strongBotStopsOpenThree() {
+        let b = board(x: (3..<6).map { at($0, 6) }, o: [at(4, 8), at(8, 2)])
+        let move = CaroBot.move(on: b, side: 2, rival: .strong)
+        #expect([at(1, 6), at(2, 6), at(6, 6), at(7, 6)].contains(move))
+    }
+
+    /// Bản gỡ lỗi tính chậm hơn bản bán nhiều lần, nên giờ nghĩ phải gần với trong app (0,7 giây) thì so mới đúng.
+    @Test func strongBeatsGentle() async {
+        let wins = await withTaskGroup(of: Bool.self) { group in
+            for game in 0..<4 {
+                group.addTask {
+                    let strong = game % 2 + 1
+                    var b = CaroBoard(), side = 1
+                    while b.winner == nil && !b.isFull {
+                        let move = CaroBot.move(on: b, side: side, rival: side == strong ? .strong : .gentle, seconds: 0.6)
+                        #expect(b.cells[move] == 0)
+                        b.place(move, side)
+                        side = 3 - side
+                    }
+                    return b.winner == strong
+                }
+            }
+            return await group.reduce(0) { $0 + ($1 ? 1 : 0) }
+        }
+        #expect(wins >= 3)
+    }
+
+    @Test func matchUndoAndSave() {
+        var m = CaroMatch(moves: [1, 2, 3, 4], rival: .strong)
+        #expect(m.side == 1 && !m.isBotTurn)
+        m.undo()
+        #expect(m.moves == [1, 2])
+        m = CaroMatch(moves: [70], rival: .gentle, botStarts: true)
+        #expect(!m.canUndo && m.side == 2)
+        let d = UserDefaults(suiteName: "test-\(UUID().uuidString)")!
+        m.save(to: d)
+        #expect(CaroMatch.load(from: d) == m)
+        d.set(Data("hong".utf8), forKey: "caro")
+        #expect(CaroMatch.load(from: d) == CaroMatch())
+        m.restart()
+        #expect(m.moves.isEmpty && !m.botStarts)
+    }
+}
+
+struct SheetLifeTests {
+    @Test func rules() {
+        var caro = SheetLife(), blank = SheetLife()
+        caro.caro = CaroMatch(moves: [3])
+        #expect(caro.refusal(.write, hasNote: false) != nil && caro.refusal(.caro, hasNote: false) == nil)
+        #expect(blank.refusal(.caro, hasNote: true) != nil && blank.refusal(.write, hasNote: true) == nil)
+        // Tờ từ bản cũ có cả hai thì mở được cả hai.
+        #expect(caro.refusal(.write, hasNote: true) == nil && caro.refusal(.caro, hasNote: true) == nil)
+        // Mở bàn cờ mà chưa đi quân nào thì vẫn viết được; chơi rồi xóa làm ván mới thì giấy vẫn có mực.
+        blank.caro = CaroMatch()
+        #expect(blank.refusal(.write, hasNote: false) == nil)
+        caro.caro?.restart()
+        #expect(caro.hasCaro && caro.caro?.moves.isEmpty == true)
+        for use in [SheetLife.Use.toss, .plane] { #expect(caro.refusal(use, hasNote: true) == nil) }
+        blank.folded = true
+        #expect(blank.refusal(.plane, hasNote: false) == nil)
+        blank.crumpled = true
+        #expect(blank.refusal(.plane, hasNote: false) != nil && blank.refusal(.toss, hasNote: false) == nil)
+    }
+
+    @Test func storage() throws {
+        let n = BackNotes(folder: URL.temporaryDirectory.appending(path: UUID().uuidString)), d = SolarDay(2026, 12, 29)
+        defer { try? FileManager.default.removeItem(at: n.folder) }
+        let defaults = UserDefaults(suiteName: "test-\(UUID().uuidString)")!
+        // Ván cờ chung của bản cũ về tờ mới nhất, chữ trên tờ đó còn nguyên, và chỉ gắn một lần.
+        n.save(text: "Đi chợ", d)
+        CaroMatch(moves: [5, 6], rival: .strong).save(to: defaults)
+        n.adoptOldCaro(from: defaults, onto: d)
+        n.adoptOldCaro(from: defaults, onto: d + 1)
+        #expect(n.life(d).caro?.moves == [5, 6] && n.text(d) == "Đi chợ" && n.life(d + 1) == SheetLife())
+        #expect(n.lives().count == 1 && n.all().count == 1)
+        try Data("hong".utf8).write(to: n.folder.appending(path: "\(d.jdn).json"))
+        #expect(n.life(d) == SheetLife() && FileManager.default.fileExists(atPath: n.folder.appending(path: "\(d.jdn).json-hong").path))
+        // Ván lưu từ bản trước không có trường games.
+        #expect(try JSONDecoder().decode(CaroMatch.self, from: Data(#"{"moves":[1],"rival":2,"botStarts":false}"#.utf8)).isInked)
+    }
+}
+
+struct SkinTests {
+    /// Bộ có font riêng thì font phải nạp được, đủ dấu tiếng Việt, và luôn kèm giấy phép.
+    @Test func ownFontsLoadWithLicense() throws {
+        let skins = Skin.all.filter { $0.spec.fonts != nil }
+        #expect(!skins.isEmpty)
+        for skin in skins {
+            for weight in [Font.Weight.black, .bold, .regular] {
+                let font = try #require(skin.ctFont(20, weight))
+                for c in "ĂÂĐÊÔƠƯẰẲẴẮẶẦẨẪẤẬỀỂỄẾỆỒỔỖỐỘỜỞỠỚỢỪỬỮỨỰỲỶỸÝỴăâđêôơưặậệộợựỹ0123456789→*" {
+                    let text = Array(String(c).utf16)
+                    var glyphs = [CGGlyph](repeating: 0, count: text.count)
+                    #expect(CTFontGetGlyphsForCharacters(font, text, &glyphs, text.count), "thiếu \(c)")
+                }
+            }
+            #expect(skin.license?.contains("SIL OPEN FONT LICENSE Version 1.1") == true)
+        }
+    }
+
+    @Test func fillsPosterText() {
+        let info = DayInfo(SolarDay(2027, 2, 6), sets: [], rituals: Rituals(""), personal: [])
+        #expect(info.fill("{THỨ} {ngày}/{tháng}, {ngày âm}.{tháng âm}") == "THỨ BẢY 6/2, 1.1")
+        #expect(!Skin.all.flatMap { s in SheetSize.allCases.flatMap { s.items($0) } }.contains { info.fill(($0.text ?? "") + ($0.rows ?? []).map(\.text).joined()).contains("{") })
+    }
+
+    /// Chưa mua thì widget không hiện bộ bán thêm, dù tên bộ đó đã nằm trong máy.
+    @Test func unpaidSkinFallsBack() throws {
+        let s = BlocStore(defaults: UserDefaults(suiteName: "test-\(UUID().uuidString)")!)
+        let skin = try #require(Design(rawValue: "phongcanh"))
+        s.design = skin
+        #expect(s.design == .moc)
+        s.ownedSkins = ["phongcanh"]
+        #expect(s.design == skin)
+        // Bộ không còn trong app thì về bộ có sẵn.
+        s.defaults.set("tet", forKey: Design.key)
+        s.ownedSkins = ["phongcanh", "tet"]
+        #expect(s.design == .moc)
+        s.ownedSkins = []
+        #expect(s.design == .moc)
+        s.design = .trang
+        #expect(s.design == .trang)
+        #expect(Design(rawValue: "khong-co") == nil)
+    }
+
+    /// Bộ nào cũng phải có tên, mã bán riêng, hình bắt buộc, và chữ không tràn ra ngoài khung.
+    @Test func everySkinIsComplete() {
+        #expect(!Skin.all.isEmpty)
+        #expect(Set(Skin.sets.map { $0[0].spec.productID }).count == Skin.sets.count)
+        for skin in Skin.all {
+            #expect(skin.spec.productID.hasPrefix("com.maxubrq.lichvietamduong.skin."))
+            // Bộ dựng bằng chữ thì không có hình, nhưng phải có font (kiểm ở `ownFontsLoadWithLicense`).
+            if skin.spec.fonts != nil && skin.spec.figures == nil {
+                #expect(skin.spec.weekdays?.count == 7)
+            } else if skin.spec.figures != nil {
+                // Ngày nào trong năm cũng phải có đúng hình của nó, kể cả ngày của người dùng.
+                for d in 0..<365 {
+                    let info = DayInfo(SolarDay(2027, 1, 1) + d, sets: [], rituals: Rituals(""), personal: [])
+                    #expect(skin.hasFile(skin.figureNames(info)[0]), "\(skin.rawValue) thiếu \(skin.figureNames(info)[0])")
+                }
+                #expect(skin.hasFile("hinh-gio") && skin.hasFile("hinh-sinhnhat"))
+            } else if skin.spec.photo == nil {
+                #expect(skin.hasFile("nen-dung") && skin.hasFile("hinh"), "\(skin.id) thiếu hình bắt buộc")
+            } else {
+                #expect(skin.photoName(DayInfo(SolarDay(2027, 1, 1), sets: [], rituals: Rituals(""), personal: [])) != nil)
+            }
+            for size in SheetSize.allCases {
+                let items = skin.items(size), frame = CGRect(origin: .zero, size: size.canvas)
+                // Mảng màu được tràn mép giấy, chữ thì không.
+                #expect(items.allSatisfy { $0.box.count == 4 && ([.strip, .wave, .blob, .frame, .awning, .flower, .figure].contains($0.show) || frame.contains($0.rect)) }, "\(skin.id) \(size)")
+                func says(_ words: String) -> Bool { items.contains { (($0.text ?? "") + ($0.rows ?? []).map(\.text).joined()).lowercased().contains(words) } }
+                #expect(items.contains { $0.show == .day } || says("{ngày}"), "\(skin.id) \(size) thiếu ngày dương")
+                #expect(items.contains { $0.show == .lunarDate || $0.show == .lunarDay } || says("{ngày âm}"), "\(skin.id) \(size) thiếu ngày âm")
+            }
+        }
+    }
+
+    /// Mua một lần được cả ba biến thể, và lựa chọn đã lưu từ trước khi có biến thể vẫn còn nguyên.
+    @Test func setsHaveVariants() throws {
+        let set = try #require(Design.sets.first { $0.id == "phongcanh" })
+        #expect(set.designs.map(\.rawValue) == ["phongcanh", "phongcanh.tranvien", "phongcanh.buuthiep"])
+        #expect(set.designs.map(\.name) == ["Bloc", "Tràn viền", "Bưu thiếp"])
+        #expect(Set(set.designs.compactMap(\.productID)).count == 1)
+        #expect(Design.sets[0].designs == [.moc, .khoi, .trang])
+        #expect(Set(Design.sets.flatMap(\.designs).map(\.rawValue)).count == Design.sets.flatMap(\.designs).count)
+        let s = BlocStore(defaults: UserDefaults(suiteName: "test-\(UUID().uuidString)")!)
+        for design in set.designs {
+            #expect(design.set == set && design.skin?.spec.layout?.count == 4)
+            s.design = design
+            s.ownedSkins = []
+            #expect(s.design == .moc)
+            s.ownedSkins = ["phongcanh"]
+            #expect(s.design == design)
+        }
+        s.defaults.set("phongcanh", forKey: Design.key)
+        #expect(s.design == set.designs[0])
+    }
+
+    @Test func figureFallsBack() throws {
+        let skin = try #require(Skin.all.first)
+        func info(_ d: SolarDay) -> DayInfo { DayInfo(d, sets: [], rituals: Rituals(""), personal: []) }
+        #expect(skin.figureNames(info(SolarDay(2027, 2, 6))) == ["hinh-tet", "hinh-t7", "hinh-xuan", "hinh"])
+        #expect(skin.figureNames(info(SolarDay(2027, 6, 14))) == ["hinh-t2", "hinh-ha", "hinh"])
+        #expect(skin.figureNames(info(SolarDay(2027, 6, 14)), .small) == ["hinh-t2", "hinh"])
+    }
+
+    @Test func tetDaysAreRed() {
+        #expect((0...3).map { DayInfo(SolarDay(2027, 2, 6) + $0, sets: [], rituals: Rituals(""), personal: []).isTet } == [true, true, true, false])
+        #expect(!DayInfo(SolarDay(2027, 2, 5), sets: [], rituals: Rituals(""), personal: []).isTet)
+    }
+}
+
+/// Mốc lấy từ tờ lịch in 1/1/2027 và lịch vạn niên của quantrimang.com, tra ngày 30/12/2026.
+struct AlmanacTests {
+    @Test(arguments: [
+        (SolarDay(2026, 12, 30), "Tý Sửu Thìn Tỵ Mùi Tuất", "Thổ", "Đông chí", "Mãn", "Sâm", "Nhâm Tý"),
+        (SolarDay(2026, 12, 31), "Tý Dần Mão Ngọ Mùi Dậu", "Thổ", "Đông chí", "Bình", "Tỉnh", "Giáp Tý"),
+        (SolarDay(2027, 1, 1), "Dần Thìn Tỵ Thân Dậu Hợi", "Kim", "Đông chí", "Định", "Quỷ", "Bính Tý"),
+        (SolarDay(2027, 1, 2), "Sửu Thìn Ngọ Mùi Tuất Hợi", "Kim", "Đông chí", "Chấp", "Liễu", "Mậu Tý"),
+        (SolarDay(2027, 1, 3), "Tý Sửu Mão Ngọ Thân Dậu", "Mộc", "Đông chí", "Phá", "Tinh", "Canh Tý"),
+        (SolarDay(2027, 1, 4), "Dần Mão Tỵ Thân Tuất Hợi", "Mộc", "Đông chí", "Nguy", "Trương", "Nhâm Tý"),
+        (SolarDay(2027, 1, 5), "Tý Sửu Thìn Tỵ Mùi Tuất", "Thủy", "Tiểu hàn", "Nguy", "Dực", "Giáp Tý"),
+        (SolarDay(2027, 1, 6), "Tý Dần Mão Ngọ Mùi Dậu", "Thủy", "Tiểu hàn", "Thành", "Chẩn", "Bính Tý"),
+        (SolarDay(2027, 2, 4), "Tý Sửu Thìn Tỵ Mùi Tuất", "Thủy", "Lập xuân", "Kiến", "Giác", "Giáp Tý"),
+        (SolarDay(2027, 2, 6), "Dần Thìn Tỵ Thân Dậu Hợi", "Thổ", "Lập xuân", "Mãn", "Đê", "Mậu Tý"),
+        (SolarDay(2027, 6, 14), "Tý Sửu Mão Ngọ Thân Dậu", "Kim", "Mang chủng", "Phá", "Tất", "Giáp Tý"),
+        (SolarDay(2027, 9, 16), "Dần Thìn Tỵ Thân Dậu Hợi", "Mộc", "Bạch lộ", "Trừ", "Giác", "Nhâm Tý"),
+    ])
+    func matchesPrintedAlmanac(_ day: SolarDay, _ hours: String, _ element: String, _ term: String, _ officer: String, _ star: String, _ hour: String) {
+        let i = DayInfo(day, sets: [], rituals: Rituals(""), personal: [])
+        #expect(i.goodHours.joined(separator: " ") == hours)
+        #expect([i.element, i.term, i.officer, i.star, i.canChiFirstHour] == [element, term, officer, star, hour])
+    }
+
+    @Test func matchesSampleSheet() {
+        let i = DayInfo(SolarDay(2027, 1, 1), sets: [], rituals: Rituals(""), personal: [])
+        #expect(i.weekday == "Thứ Sáu" && i.weekdayEnglish == "Friday" && i.lunar.day == 24 && i.lunarMonthSized == "Tháng Mười Một (Đ)")
+        #expect([i.canChiYear, i.canChiMonth, i.canChiDay] == ["Bính Ngọ", "Canh Tý", "Canh Thìn"])
     }
 }

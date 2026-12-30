@@ -10,10 +10,13 @@ extension BlocStore {
         defaults.set(min(sheet, SolarDay(now).jdn), forKey: "installed")
     }
 
-    /// JDN các tờ đã rời khỏi lốc, cũ trước. Tặng sẵn tờ ngay trước hôm cài, để ai mới cài cũng có tờ mà chơi.
+    /// Số tờ ngay trước hôm cài được tặng sẵn. Mỗi tờ chỉ viết, kẻ hay vò được một lần, nên một tờ thì không đủ thử hết các trò.
+    static let gift = 7
+
+    /// JDN các tờ đã rời khỏi lốc, cũ trước, kể cả các tờ tặng.
     func scraps(now: Date = .now) -> ClosedRange<Int> {
         let last = topSheet(at: now).jdn - 1
-        return min((installed ?? SolarDay(now)).jdn - 1, last)...last
+        return min((installed ?? SolarDay(now)).jdn - Self.gift, last)...last
     }
 }
 

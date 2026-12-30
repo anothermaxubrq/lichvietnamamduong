@@ -1,0 +1,61 @@
+{
+  "identifier": "7A1C5E20",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "19000",
+      "familyShareable": false,
+      "internalID": "7C0A51E2",
+      "localizations": [
+        {
+          "description": "Ba thiết kế, mỗi tháng một ảnh phong cảnh.",
+          "displayName": "Bộ Phong cảnh",
+          "locale": "vi"
+        }
+      ],
+      "productID": "com.maxubrq.lichvietamduong.skin.phongcanh",
+      "referenceName": "Bộ Phong cảnh",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "19000",
+      "familyShareable": false,
+      "internalID": "7A1C5E22",
+      "localizations": [
+        {
+          "description": "Ba thiết kế chữ lớn, mỗi thứ một màu.",
+          "displayName": "Bộ Hiện đại",
+          "locale": "vi"
+        }
+      ],
+      "productID": "com.maxubrq.lichvietamduong.skin.hiendai",
+      "referenceName": "Skin Hien dai",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "19000",
+      "familyShareable": false,
+      "internalID": "7A1C5E23",
+      "localizations": [
+        {
+          "description": "Một bé mèo sống trong tờ lịch, ba thiết kế.",
+          "displayName": "Bộ Mèo Trăng",
+          "locale": "vi"
+        }
+      ],
+      "productID": "com.maxubrq.lichvietamduong.skin.meotrang",
+      "referenceName": "Skin Meo Trang",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "vi_VN",
+    "_storefront": "VNM",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

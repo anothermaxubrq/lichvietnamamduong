@@ -11,6 +11,7 @@ final class PaperSound {
     static let floor = PaperSound("roi")
     static let crease = PaperSound("gap")
     static let launch = PaperSound("phong")
+    static let pen = PaperSound("viet")
 
     private var players: [AVAudioPlayer] = []
     private var last = 0
