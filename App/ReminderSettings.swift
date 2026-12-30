@@ -35,7 +35,7 @@ struct ReminderSettings: View {
                     if prefs.personal.lead > 0 { Toggle("Nhắc lại lúc 7 giờ sáng hôm đó", isOn: binding(\.repeatsOnDay)) }
                 }
             } footer: {
-                Text("Giỗ, sinh nhật và những ngày bạn tự thêm. Ngày lặp dày như mỗi tuần chỉ nhắc một lần, dày hơn nữa thì nhắc lúc 7 giờ sáng hôm đó.")
+                Text("Sinh nhật, ngày cưới và những ngày bạn tự thêm. Ngày lặp dày như mỗi tuần chỉ nhắc một lần, dày hơn nữa thì nhắc lúc 7 giờ sáng hôm đó.")
             }
             Section {
                 Toggle("Ngày lễ", isOn: enabling(\.holidays))

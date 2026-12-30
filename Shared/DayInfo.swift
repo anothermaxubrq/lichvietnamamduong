@@ -67,6 +67,27 @@ struct DayInfo {
 
     // MARK: Ngày lễ và câu trích
 
+    /// Số ngày tới mùng một Tết kế tiếp; đúng mùng một thì bằng 0.
+    var daysToTet: Int {
+        if lunar.month == 1 && !lunar.isLeap && lunar.day == 1 { return 0 }
+        // Nhảy theo từng tháng âm, nhiều nhất là mười ba lần.
+        var start = lunar.monthStart + lunar.monthLength
+        while true {
+            let next = AmLich.lunar(SolarDay(jdn: start))
+            if next.month == 1 && !next.isLeap { return start - day.jdn }
+            start += next.monthLength
+        }
+    }
+
+    /// Dòng của Du xuân: đếm ngược tới Tết trong hai tháng cuối, còn lại là tên mùa.
+    var springLine: String {
+        if lunar.month == 1 && !lunar.isLeap && lunar.day <= 7 { return "Mùng \(lunar.day) Tết" }
+        let n = daysToTet
+        if n == 1 { return "Đêm nay giao thừa" }
+        if n <= 60 { return "Còn \(n) ngày tới Tết" }
+        return ["xuan": "Mùa xuân", "ha": "Mùa hạ", "thu": "Mùa thu"][Season(lunarMonth: lunar.month).rawValue] ?? "Mùa đông"
+    }
+
     /// Ba ngày Tết.
     var isTet: Bool { lunar.month == 1 && !lunar.isLeap && lunar.day <= 3 }
 

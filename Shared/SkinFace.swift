@@ -21,7 +21,7 @@ struct SkinFace: View {
                             .frame(width: item.rect.width * u, height: item.rect.height * u, alignment: alignment(item))
                             .modifier(Marked(part: item.part.flatMap(SheetPart.init(name:)) ?? item.show.part))
                             .shadow(color: .black.opacity(item.hasShadow == true ? 0.55 : 0), radius: 2.2 * u, y: 0.6 * u)
-                            .offset(x: item.rect.minX * u, y: (item.rect.minY + (item.rect.minY > 40 ? drop : 0)) * u)
+                            .offset(x: (item.rect.minX + biteShift(item)) * u, y: (item.rect.minY + (item.rect.minY > 40 && !skin.items(size).contains { $0.show == .bite || $0.show == .mountain } ? drop : 0)) * u)
                     }
                 }
             }
@@ -59,6 +59,18 @@ struct SkinFace: View {
         case .wave: RoughWave(seed: seed(item)).stroke(ink, style: StrokeStyle(lineWidth: (item.size ?? 2) * u, lineCap: .round, lineJoin: .round))
         case .awning: Awning(color: skin.color(item.accent ?? "weekday", info), stripe: skin.color("#FFF9EC", info), ink: ink, u: u)
         case .flower: Flower(seed: seed(item), color: skin.color(item.accent ?? "month", info), ink: ink, u: u)
+        case .bite: 
+            let at = item.center ?? item.rect.origin
+            Bite(center: CGPoint(x: (at.x - item.rect.minX) * u, y: (at.y - item.rect.minY) * u), radius: Bite.radius(item.size ?? 90, weekday: info.day.weekday) * u,
+                 inset: (item.gap ?? 8) * u, corner: (item.corner ?? 6) * u, color: skin.color(item.accent ?? "ink", info), ink: ink, u: u)
+        case .redPaper: RedPaper(color: skin.color(item.accent ?? "ink", info), ink: ink, u: u)
+        case .mountain:
+            let tall = item.size ?? 60
+            Mountain(month: skin.climbStep(info), ink: ink, paper: skin.paper(info), flag: skin.color(item.accent ?? "ink", info), u: u, goatHeight: tall, hasFlag: info.lunar.month < 12 || !skin.hasFile("leo-12")) {
+                if let name = skin.figureNames(info, size).first(where: skin.hasFile), let image = skin.image(name, maxPixel: tall * 1.1 * u * displayScale) {
+                    SkinImage(image: image, tint: nil, scale: displayScale).aspectRatio(contentMode: .fit)
+                }
+            }
         case .rule: Rectangle().fill(ink.opacity(0.45))
         case .week: WeekStrip(info: info, skin: skin, u: u)
         case .pillars: Pillars(info: info, skin: skin, fontSize: fontSize, color: ink)
@@ -80,6 +92,9 @@ struct SkinFace: View {
                 .foregroundStyle(ink)
         case .day:
             let points = (info.number.count == 1 ? item.sizeSingle ?? item.size ?? 100 : item.size ?? 100) * u
+            if item.isRough == true, let font = skin.ctFont(points, .black) {
+                MarkerText(text: info.number, font: font, color: ink)
+            } else {
             Text(info.number).font(skin.font(points, weight(item, .black))).kerning(-points * 0.025).lineLimit(1).fixedSize()
                 .frame(height: points * 0.72)
                 .background {
@@ -89,6 +104,7 @@ struct SkinFace: View {
                     }
                 }
                 .modifier(Outlined(color: ink, edge: item.outline.map { skin.color($0, info) }, width: points * 0.028))
+            }
         default:
             let color = ink
             let font = skin.font(fontSize, weight(item, .bold))
@@ -103,6 +119,12 @@ struct SkinFace: View {
                 Text(item.isUppercase == true ? item.show.text(info).uppercased() : item.show.text(info)).font(font).italic(item.isItalic == true).lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(color)
             }
         }
+    }
+
+    /// Hình đứng cạnh vết cắn thì mép phải của nó chạm đúng mép vết cắn hôm nay.
+    private func biteShift(_ item: Skin.Item) -> CGFloat {
+        guard item.isByBite == true, let bite = skin.items(size).first(where: { $0.show == .bite }), let at = bite.center else { return 0 }
+        return at.x - Bite.radius(bite.size ?? 90, weekday: info.day.weekday) - 3 - item.rect.maxX
     }
 
     private func seed(_ item: Skin.Item) -> Int { Int(item.box[0] * 3 + item.box[1] * 7 + item.box[2]) }
@@ -121,6 +143,8 @@ struct SkinFace: View {
         switch item.align {
         case "leading": .leading
         case "trailing": .trailing
+        case "bottomTrailing": .bottomTrailing
+        case "bottom": .bottom
         default: .center
         }
     }
@@ -270,7 +294,7 @@ extension DayInfo {
         guard text.contains("{") else { return text }
         let words = ["thứ": weekday, "ngày": number, "tháng": "\(day.ymd.month)", "năm": "\(day.ymd.year)",
                      "ngày âm": "\(lunar.day)", "tháng âm": "\(lunar.month)" + (lunar.isLeap ? " nhuận" : ""),
-                     "can chi ngày": canChiDay, "can chi tháng": canChiMonth, "can chi năm": canChiYear, "tiết": term]
+                     "can chi ngày": canChiDay, "can chi tháng": canChiMonth, "can chi năm": canChiYear, "tiết": term, "tới tết": springLine]
         return words.reduce(text) { $0.replacingOccurrences(of: "{\($1.key)}", with: $1.value).replacingOccurrences(of: "{\($1.key.uppercased())}", with: $1.value.uppercased()) }
     }
 }

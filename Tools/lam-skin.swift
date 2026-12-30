@@ -96,7 +96,8 @@ let backdrops: [String: (size: SheetSize, w: Int, h: Int)] = [
 ]
 /// Ảnh phong cảnh theo tháng, luôn là hình kín.
 let photos = ["anh"] + (1...12).map { "anh-" + ($0 < 10 ? "0" : "") + "\($0)" }
-let figures = ["hinh", "hinh-tet", "hinh-gio", "hinh-sinhnhat"] + (0...4).map { "trang-\($0)" } + ["cn", "t2", "t3", "t4", "t5", "t6", "t7"].map { "mon-" + $0 }
+let figures = ["de-dung", "de-gam", "de-leo", "de-ngoi", "xuan-tet", "xuan-giaptet", "xuan-banhchung"] + Season.allCases.map { "xuan-" + $0.rawValue } + ["cn", "t2", "t3", "t4", "t5", "t6", "t7"].map { "an-" + $0 } + (1...12).map { "leo-" + ($0 < 10 ? "0" : "") + "\($0)" }
+    + ["hinh", "hinh-tet", "hinh-gio", "hinh-sinhnhat"] + (0...4).map { "trang-\($0)" } + ["cn", "t2", "t3", "t4", "t5", "t6", "t7"].map { "mon-" + $0 }
     + (1...12).map { "hoa-" + ($0 < 10 ? "0" : "") + "\($0)" } + Season.allCases.map { "hinh-" + $0.rawValue } + ["cn", "t2", "t3", "t4", "t5", "t6", "t7"].map { "hinh-" + $0 }
 
 func render(_ w: Int, _ h: Int, _ draw: (CGContext) -> Void) -> CGImage {

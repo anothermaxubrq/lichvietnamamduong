@@ -21,7 +21,7 @@ struct PersonalEditor: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Tên ngày, ví dụ Giỗ ông nội", text: $draft.day.name).focused($isNaming)
+                    TextField("Tên ngày, ví dụ Sinh nhật mẹ", text: $draft.day.name).focused($isNaming)
                 }
                 Section {
                     Picker("Loại lịch", selection: $draft.day.isLunar) {

@@ -52,7 +52,8 @@ enum Design: Hashable, Identifiable, RawRepresentable {
     func paper(_ info: DayInfo) -> Color { skin?.paper(info) ?? .paper }
 
     /// Màu chữ trên dải tên lễ khi tờ lịch có ảnh.
-    func bandPaper(_ info: DayInfo) -> Color? { skin?.spec.photo == nil ? nil : paper(info) }
+    func bandPaper(_ info: DayInfo) -> Color? { skin?.spec.photo == nil && skin?.spec.bandColor == nil ? nil : paper(info) }
+    func bandInk(_ info: DayInfo) -> Color { skin.flatMap { s in s.spec.bandColor.map { s.color($0, info) } } ?? ink(info) }
 
     func font(_ size: CGFloat, _ weight: Font.Weight) -> Font {
         skin?.font(size, weight) ?? .system(size: size, weight: weight, design: self == .khoi ? .default : .serif)

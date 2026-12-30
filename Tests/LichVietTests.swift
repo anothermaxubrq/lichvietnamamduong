@@ -723,6 +723,23 @@ struct SkinTests {
     }
 
     /// Bộ nào cũng phải có tên, mã bán riêng, hình bắt buộc, và chữ không tràn ra ngoài khung.
+    /// Bộ Dê Con: vết cắn lớn dần từ thứ hai tới chủ nhật, mỗi tháng âm cao hơn tháng trước, tháng nhuận đứng giữa.
+    @Test func goatFollowsTheCalendar() throws {
+        let bites = [1, 2, 3, 4, 5, 6, 0].map { Bite.radius(100, weekday: $0) }
+        #expect(zip(bites, bites.dropFirst()).allSatisfy { $0 < $1 } && bites[6] == 100)
+        let heights = (0...22).map { Mountain<EmptyView>.ledge(1 + Double($0) / 2).y }
+        #expect(zip(heights, heights.dropFirst()).allSatisfy { $0 > $1 })
+        func info(_ d: SolarDay) -> DayInfo { DayInfo(d, sets: [], rituals: Rituals(""), personal: []) }
+        let skin = try #require(Skin.all.first { $0.id == "decon" && $0.spec.figures == "climb" })
+        // Năm 2028 nhuận tháng 5.
+        let leap = try #require((0..<366).map { info(SolarDay(2028, 1, 1) + $0) }.first { $0.lunar.isLeap })
+        #expect(leap.lunar.month == 5 && skin.climbStep(leap) == 5.5 && skin.figureNames(leap)[0] == "leo-05")
+        let tet = SolarDay(2027, 2, 6)
+        for n in 0..<(tet.jdn - SolarDay(2026, 2, 17).jdn) { #expect(info(tet - n).daysToTet == n) }
+        #expect(info(tet).springLine == "Mùng 1 Tết" && info(tet - 1).springLine == "Đêm nay giao thừa" && info(tet - 38).springLine == "Còn 38 ngày tới Tết")
+        #expect(info(tet + 7).springLine == "Mùa xuân")
+    }
+
     @Test func everySkinIsComplete() {
         #expect(!Skin.all.isEmpty)
         #expect(Set(Skin.sets.map { $0[0].spec.productID }).count == Skin.sets.count)
@@ -746,7 +763,7 @@ struct SkinTests {
             for size in SheetSize.allCases {
                 let items = skin.items(size), frame = CGRect(origin: .zero, size: size.canvas)
                 // Mảng màu được tràn mép giấy, chữ thì không.
-                #expect(items.allSatisfy { $0.box.count == 4 && ([.strip, .wave, .blob, .frame, .awning, .flower, .figure].contains($0.show) || frame.contains($0.rect)) }, "\(skin.id) \(size)")
+                #expect(items.allSatisfy { $0.box.count == 4 && ([.strip, .wave, .blob, .frame, .awning, .flower, .figure, .bite, .mountain, .redPaper].contains($0.show) || frame.contains($0.rect)) }, "\(skin.id) \(size)")
                 func says(_ words: String) -> Bool { items.contains { (($0.text ?? "") + ($0.rows ?? []).map(\.text).joined()).lowercased().contains(words) } }
                 #expect(items.contains { $0.show == .day } || says("{ngày}"), "\(skin.id) \(size) thiếu ngày dương")
                 #expect(items.contains { $0.show == .lunarDate || $0.show == .lunarDay } || says("{ngày âm}"), "\(skin.id) \(size) thiếu ngày âm")

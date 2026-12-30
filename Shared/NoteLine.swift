@@ -16,7 +16,7 @@ struct NoteLine: View {
         let countdowns = isYesterday ? [] : info.countdowns
         VStack(alignment: alignment == .center ? .center : .leading, spacing: fontSize * 0.45) {
             if let holiday = info.holiday {
-                HolidayBand(text: holiday, design: design, fontSize: fontSize, ink: design.ink(info), paper: design.bandPaper(info))
+                HolidayBand(text: holiday, design: design, fontSize: fontSize, ink: design.bandInk(info), paper: design.bandPaper(info))
             } else if let event = info.event {
                 Text(event).font(font(.bold))
             } else if countdowns.isEmpty || (showsBoth && countdowns.count == 1 && !(isTight && info.saying.text.contains("\n"))) {
@@ -99,7 +99,7 @@ struct SmallNote: View {
 
     var body: some View {
         if let holiday = info.holidayShort {
-            HolidayBand(text: holiday, design: design, fontSize: fontSize, ink: design.ink(info), paper: design.bandPaper(info), lines: 1)
+            HolidayBand(text: holiday, design: design, fontSize: fontSize, ink: design.bandInk(info), paper: design.bandPaper(info), lines: 1)
         } else if let countdown = info.countdownShort {
             Text(countdown)
                 .font(design.font(fontSize, .bold))

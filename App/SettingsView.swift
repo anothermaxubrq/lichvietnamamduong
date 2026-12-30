@@ -49,7 +49,7 @@ struct SettingsView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Ngày của bạn")
-                            Text(personal.isEmpty ? "Thêm ngày giỗ, sinh nhật, kỷ niệm" : personal.map(\.name).joined(separator: ", "))
+                            Text(personal.isEmpty ? "Thêm sinh nhật, ngày cưới, kỷ niệm" : personal.map(\.name).joined(separator: ", "))
                                 .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                         }
                     }

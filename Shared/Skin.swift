@@ -62,6 +62,8 @@ struct Skin: Hashable {
         var isFlat: Bool?
         /// Dải tên lễ: "ribbon", "box" hoặc "pill".
         var band: String?
+        /// Màu của dải tên lễ; bỏ trống thì theo màu mực.
+        var bandColor: String?
         /// Vị trí chữ của từng cỡ. Cỡ nào không ghi thì lấy ở `chung/skin.json`.
         var layout: [String: [Item]]?
     }
@@ -86,6 +88,8 @@ struct Skin: Hashable {
             case plate, figure, seal, moon, rituals, note, strip, sash, stamp, postmark, rule, week, pillars, almanac, text, poster, dots
             /// Nét vẽ tay: mảng màu, khung mực, gợn sóng, mái hiên, bông hoa.
             case blob, frame, wave, awning, flower
+            /// Nét bút lông: vết cắn lớn dần trong tuần, núi mười hai bậc, tờ giấy đỏ.
+            case bite, mountain, redPaper
             case day, weekday, weekdayShort, month, monthShort, year, monthYear, weekdayEnglish, wish, lunarDate, lunarDay, lunarMonth, canChiDay, canChiYear, canChi
         }
         var show: Kind
@@ -116,6 +120,14 @@ struct Skin: Hashable {
         var gap: Double?
         /// Mảng màu và khung mực hình tròn thay vì hình hộp.
         var isRound: Bool?
+        /// Số ngày viết bằng bút lông, mép sần.
+        var isRough: Bool?
+        /// Hình đứng sát vết cắn, vết cắn to ra thì hình lùi lại.
+        var isByBite: Bool?
+        /// Tâm vết cắn theo toạ độ khung vẽ, và bán kính bốn góc tờ giấy. `size` là bán kính vết cắn lúc to nhất, `gap` là lề nền đỏ.
+        var at: [Double]?
+        var corner: Double?
+        var center: CGPoint? { at.map { CGPoint(x: $0[0], y: $0[1]) } }
         /// Số cột của "dots", và màu của chấm hôm nay. Ở số ngày, `accent` là lớp màu in lệch dưới chữ.
         var columns: Int?
         var accent: String?
@@ -249,6 +261,14 @@ struct Skin: Hashable {
             switch by {
             case "moon": own.append("trang-\(moonStep(info).step)")
             case "weekday": own.append("mon-" + ["cn", "t2", "t3", "t4", "t5", "t6", "t7"][info.day.weekday])
+            // Bộ Dê Con: thiếu hình riêng thì dùng bốn dáng chung.
+            case "nibble": own += ["an-" + ["cn", "t2", "t3", "t4", "t5", "t6", "t7"][info.day.weekday], info.day.weekday == 0 ? "de-ngoi" : "de-gam"]
+            case "climb": own += ["leo-" + (info.lunar.month < 10 ? "0" : "") + "\(info.lunar.month)", "de-leo"]
+            case "spring":
+                if info.daysToTet == 0 || (info.lunar.month == 1 && !info.lunar.isLeap && info.lunar.day <= 7) { own += ["xuan-tet", "de-ngoi"] }
+                else if info.daysToTet <= 7 { own += ["xuan-banhchung", "de-dung"] }
+                else if info.daysToTet <= 60 { own += ["xuan-giaptet", "de-dung"] }
+                else { own += ["xuan-" + Season(lunarMonth: info.lunar.month).rawValue, ["xuan": "de-ngoi", "ha": "de-gam", "thu": "de-gam"][Season(lunarMonth: info.lunar.month).rawValue] ?? "de-dung"] }
             default: own.append("hoa-" + (info.day.ymd.month < 10 ? "0" : "") + "\(info.day.ymd.month)")
             }
             return own + ["hinh"]
@@ -267,6 +287,9 @@ struct Skin: Hashable {
         let step = near <= 1 ? 4 : near <= 5 ? 3 : near <= 9 ? 2 : near <= 13 ? 1 : 0
         return (step, d > 16)
     }
+
+    /// Bậc núi của tháng âm; tháng nhuận đứng giữa hai bậc.
+    func climbStep(_ info: DayInfo) -> Double { Double(info.lunar.month) + (info.lunar.isLeap ? 0.5 : 0) }
 
     func hasFile(_ name: String) -> Bool { file(name) != nil }
     func isOpaque(_ name: String) -> Bool { file(name)?.pathExtension == "jpg" }

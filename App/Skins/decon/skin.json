@@ -1,0 +1,1614 @@
+{
+ "name": "Dê Con",
+ "productID": "com.maxubrq.lichvietamduong.skin.decon",
+ "order": 3,
+ "isDraft": true,
+ "tagline": "Một chú dê lì mặt trong năm Đinh Mùi, ba thiết kế.",
+ "samples": [
+  "2027-02-06",
+  "2027-06-27",
+  "2027-09-08",
+  "2027-01-22",
+  "2027-12-28"
+ ],
+ "fonts": {
+  "black": "../meotrang/Mali-Bold.ttf",
+  "bold": "../meotrang/Mali-SemiBold.ttf",
+  "regular": "../meotrang/Mali-Medium.ttf"
+ },
+ "credit": {
+  "text": "Chữ trong bộ này là Mali của Cadson Demak.",
+  "link": "https://github.com/cadsondemak/Mali",
+  "license": "../meotrang/OFL.txt"
+ },
+ "ink": "#141414",
+ "tone": "#E9352B",
+ "paper": "#FFFFFF",
+ "band": "pill",
+ "bandColor": "#E9352B",
+ "isFlat": true,
+ "variants": [
+  {
+   "look": "Gặm lịch",
+   "figures": "nibble",
+   "layout": {
+    "page": [
+     {
+      "show": "bite",
+      "box": [
+       -20,
+       -20,
+       340,
+       466
+      ],
+      "size": 96,
+      "at": [
+       291,
+       417
+      ],
+      "gap": 29,
+      "corner": 5,
+      "accent": "#E9352B"
+     },
+     {
+      "show": "text",
+      "box": [
+       24,
+       22,
+       130,
+       24
+      ],
+      "text": "Tháng {tháng}",
+      "size": 18,
+      "weight": "black",
+      "align": "leading",
+      "part": "month"
+     },
+     {
+      "show": "text",
+      "box": [
+       194,
+       22,
+       82,
+       24
+      ],
+      "text": "{năm}",
+      "size": 18,
+      "weight": "black",
+      "align": "trailing",
+      "isCorner": true,
+      "part": "month"
+     },
+     {
+      "show": "day",
+      "box": [
+       30,
+       56,
+       240,
+       130
+      ],
+      "size": 146,
+      "sizeSingle": 168,
+      "isRough": true
+     },
+     {
+      "show": "weekday",
+      "box": [
+       24,
+       194,
+       120,
+       26
+      ],
+      "size": 21,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       130,
+       196,
+       146,
+       22
+      ],
+      "text": "{ngày âm} tháng {tháng âm} âm lịch",
+      "size": 14,
+      "weight": "black",
+      "align": "trailing",
+      "part": "lunar"
+     },
+     {
+      "show": "note",
+      "box": [
+       24,
+       221,
+       252,
+       38
+      ],
+      "size": 11.5
+     },
+     {
+      "show": "text",
+      "box": [
+       24.0,
+       264,
+       63.0,
+       27
+      ],
+      "text": "Dương lịch\n{ngày}.{tháng}.{năm}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "month"
+     },
+     {
+      "show": "text",
+      "box": [
+       87.0,
+       264,
+       63.0,
+       27
+      ],
+      "text": "Ngày\n{can chi ngày}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "text",
+      "box": [
+       150.0,
+       264,
+       63.0,
+       27
+      ],
+      "text": "Tháng\n{can chi tháng}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "text",
+      "box": [
+       213.0,
+       264,
+       63.0,
+       27
+      ],
+      "text": "Năm\n{can chi năm}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "rituals",
+      "box": [
+       22,
+       294,
+       130,
+       16
+      ],
+      "size": 10
+     },
+     {
+      "show": "figure",
+      "box": [
+       60,
+       310,
+       146,
+       98
+      ],
+      "align": "bottomTrailing",
+      "isByBite": true
+     }
+    ],
+    "large": [
+     {
+      "show": "bite",
+      "box": [
+       -20,
+       -20,
+       404,
+       422
+      ],
+      "size": 100,
+      "at": [
+       353,
+       371
+      ],
+      "gap": 31,
+      "corner": 18,
+      "accent": "#E9352B"
+     },
+     {
+      "show": "text",
+      "box": [
+       28,
+       24,
+       150,
+       24
+      ],
+      "text": "Tháng {tháng}",
+      "size": 18,
+      "weight": "black",
+      "align": "leading",
+      "part": "month"
+     },
+     {
+      "show": "text",
+      "box": [
+       246,
+       24,
+       90,
+       24
+      ],
+      "text": "{năm}",
+      "size": 18,
+      "weight": "black",
+      "align": "trailing",
+      "isCorner": true,
+      "part": "month"
+     },
+     {
+      "show": "day",
+      "box": [
+       18,
+       54,
+       180,
+       112
+      ],
+      "size": 130,
+      "sizeSingle": 146,
+      "isRough": true
+     },
+     {
+      "show": "weekday",
+      "box": [
+       206,
+       64,
+       134,
+       28
+      ],
+      "size": 22,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       206,
+       94,
+       134,
+       40
+      ],
+      "text": "{ngày âm} tháng\n{tháng âm} âm lịch",
+      "size": 15,
+      "weight": "black",
+      "align": "leading",
+      "part": "lunar"
+     },
+     {
+      "show": "note",
+      "box": [
+       28,
+       180,
+       308,
+       38
+      ],
+      "size": 12.5
+     },
+     {
+      "show": "text",
+      "box": [
+       28.0,
+       226,
+       77.0,
+       27
+      ],
+      "text": "Dương lịch\n{ngày}.{tháng}.{năm}",
+      "size": 10.2,
+      "weight": "bold",
+      "align": "center",
+      "part": "month"
+     },
+     {
+      "show": "text",
+      "box": [
+       105.0,
+       226,
+       77.0,
+       27
+      ],
+      "text": "Ngày\n{can chi ngày}",
+      "size": 10.2,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "text",
+      "box": [
+       182.0,
+       226,
+       77.0,
+       27
+      ],
+      "text": "Tháng\n{can chi tháng}",
+      "size": 10.2,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "text",
+      "box": [
+       259.0,
+       226,
+       77.0,
+       27
+      ],
+      "text": "Năm\n{can chi năm}",
+      "size": 10.2,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "figure",
+      "box": [
+       100,
+       258,
+       152,
+       102
+      ],
+      "align": "bottomTrailing",
+      "isByBite": true
+     }
+    ],
+    "medium": [
+     {
+      "show": "bite",
+      "box": [
+       -20,
+       -20,
+       404,
+       210
+      ],
+      "size": 66,
+      "at": [
+       354,
+       160
+      ],
+      "gap": 30,
+      "corner": 17,
+      "accent": "#E9352B"
+     },
+     {
+      "show": "day",
+      "box": [
+       18,
+       20,
+       116,
+       82
+      ],
+      "size": 92,
+      "sizeSingle": 104,
+      "isRough": true
+     },
+     {
+      "show": "text",
+      "box": [
+       24,
+       108,
+       124,
+       19
+      ],
+      "text": "{thứ}, tháng {tháng}",
+      "size": 13.5,
+      "weight": "black",
+      "align": "leading",
+      "part": "weekday"
+     },
+     {
+      "show": "text",
+      "box": [
+       24,
+       127,
+       120,
+       18
+      ],
+      "text": "{ngày âm}.{tháng âm} âm lịch",
+      "size": 13,
+      "weight": "black",
+      "align": "leading",
+      "part": "lunar"
+     },
+     {
+      "show": "note",
+      "box": [
+       156,
+       20,
+       184,
+       36
+      ],
+      "size": 12,
+      "align": "leading"
+     },
+     {
+      "show": "figure",
+      "box": [
+       180,
+       60,
+       122,
+       86
+      ],
+      "align": "bottomTrailing",
+      "isByBite": true
+     }
+    ],
+    "small": [
+     {
+      "show": "bite",
+      "box": [
+       -20,
+       -20,
+       210,
+       210
+      ],
+      "size": 52,
+      "at": [
+       163,
+       163
+      ],
+      "gap": 27,
+      "corner": 19,
+      "accent": "#E9352B"
+     },
+     {
+      "show": "weekday",
+      "box": [
+       18,
+       16,
+       72,
+       17
+      ],
+      "size": 12.5,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       98,
+       16,
+       54,
+       17
+      ],
+      "text": "Th. {tháng}",
+      "size": 12,
+      "weight": "bold",
+      "align": "trailing",
+      "isCorner": true,
+      "part": "month"
+     },
+     {
+      "show": "day",
+      "box": [
+       14,
+       34,
+       78,
+       56
+      ],
+      "size": 56,
+      "sizeSingle": 66,
+      "isRough": true
+     },
+     {
+      "show": "text",
+      "box": [
+       98,
+       40,
+       54,
+       32
+      ],
+      "text": "{ngày âm}.{tháng âm}\nâm lịch",
+      "size": 12,
+      "weight": "black",
+      "align": "trailing",
+      "part": "lunar"
+     },
+     {
+      "show": "rituals",
+      "box": [
+       98,
+       74,
+       54,
+       14
+      ],
+      "size": 10
+     },
+     {
+      "show": "note",
+      "box": [
+       18,
+       93,
+       134,
+       17
+      ],
+      "size": 10.5,
+      "align": "leading"
+     },
+     {
+      "show": "figure",
+      "box": [
+       40,
+       113,
+       62,
+       43
+      ],
+      "align": "bottomTrailing",
+      "isByBite": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "leonui",
+   "look": "Leo núi",
+   "figures": "climb",
+   "layout": {
+    "page": [
+     {
+      "show": "text",
+      "box": [
+       22,
+       18,
+       150,
+       22
+      ],
+      "text": "Tháng {tháng}, {năm}",
+      "size": 16,
+      "weight": "black",
+      "align": "leading",
+      "part": "month"
+     },
+     {
+      "show": "day",
+      "box": [
+       14,
+       46,
+       178,
+       112
+      ],
+      "size": 132,
+      "sizeSingle": 150,
+      "isRough": true,
+      "align": "leading"
+     },
+     {
+      "show": "weekday",
+      "box": [
+       22,
+       166,
+       130,
+       26
+      ],
+      "size": 21,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       22,
+       192,
+       110,
+       36
+      ],
+      "text": "{ngày âm} tháng {tháng âm}\nâm lịch",
+      "size": 13.5,
+      "weight": "black",
+      "align": "leading",
+      "part": "lunar"
+     },
+     {
+      "show": "mountain",
+      "box": [
+       0,
+       117,
+       300,
+       309
+      ],
+      "size": 73,
+      "accent": "#E9352B"
+     },
+     {
+      "show": "rituals",
+      "box": [
+       90,
+       326,
+       120,
+       16
+      ],
+      "size": 10,
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "note",
+      "box": [
+       24,
+       342,
+       252,
+       42
+      ],
+      "size": 11.5,
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       22.0,
+       390,
+       64.0,
+       27
+      ],
+      "text": "Dương lịch\n{ngày}.{tháng}.{năm}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "month",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       86.0,
+       390,
+       64.0,
+       27
+      ],
+      "text": "Ngày\n{can chi ngày}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       150.0,
+       390,
+       64.0,
+       27
+      ],
+      "text": "Tháng\n{can chi tháng}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       214.0,
+       390,
+       64.0,
+       27
+      ],
+      "text": "Năm\n{can chi năm}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi",
+      "color": "#FFFFFF"
+     }
+    ],
+    "large": [
+     {
+      "show": "text",
+      "box": [
+       24,
+       20,
+       170,
+       22
+      ],
+      "text": "Tháng {tháng}, {năm}",
+      "size": 16,
+      "weight": "black",
+      "align": "leading",
+      "part": "month"
+     },
+     {
+      "show": "day",
+      "box": [
+       18,
+       46,
+       160,
+       94
+      ],
+      "size": 110,
+      "sizeSingle": 128,
+      "isRough": true,
+      "align": "leading"
+     },
+     {
+      "show": "weekday",
+      "box": [
+       24,
+       146,
+       120,
+       26
+      ],
+      "size": 21,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       24,
+       171,
+       110,
+       36
+      ],
+      "text": "{ngày âm} tháng {tháng âm}\nâm lịch",
+      "size": 13.5,
+      "weight": "black",
+      "align": "leading",
+      "part": "lunar"
+     },
+     {
+      "show": "mountain",
+      "box": [
+       0,
+       58,
+       364,
+       324
+      ],
+      "size": 66,
+      "accent": "#E9352B"
+     },
+     {
+      "show": "note",
+      "box": [
+       24,
+       290,
+       316,
+       46
+      ],
+      "size": 13,
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       24.0,
+       343,
+       79.0,
+       27
+      ],
+      "text": "Dương lịch\n{ngày}.{tháng}.{năm}",
+      "size": 10.4,
+      "weight": "bold",
+      "align": "center",
+      "part": "month",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       103.0,
+       343,
+       79.0,
+       27
+      ],
+      "text": "Ngày\n{can chi ngày}",
+      "size": 10.4,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       182.0,
+       343,
+       79.0,
+       27
+      ],
+      "text": "Tháng\n{can chi tháng}",
+      "size": 10.4,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       261.0,
+       343,
+       79.0,
+       27
+      ],
+      "text": "Năm\n{can chi năm}",
+      "size": 10.4,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi",
+      "color": "#FFFFFF"
+     }
+    ],
+    "medium": [
+     {
+      "show": "day",
+      "box": [
+       12,
+       12,
+       104,
+       70
+      ],
+      "size": 78,
+      "sizeSingle": 88,
+      "isRough": true,
+      "align": "leading"
+     },
+     {
+      "show": "weekday",
+      "box": [
+       126,
+       8,
+       96,
+       20
+      ],
+      "size": 16,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       126,
+       27,
+       90,
+       17
+      ],
+      "text": "{ngày âm}.{tháng âm} âm lịch",
+      "size": 12,
+      "weight": "black",
+      "align": "leading",
+      "part": "lunar"
+     },
+     {
+      "show": "strip",
+      "box": [
+       -10,
+       126,
+       384,
+       60
+      ]
+     },
+     {
+      "show": "mountain",
+      "box": [
+       0,
+       15,
+       364,
+       149
+      ],
+      "size": 39,
+      "accent": "#E9352B"
+     },
+     {
+      "show": "note",
+      "box": [
+       24,
+       128,
+       316,
+       32
+      ],
+      "size": 12,
+      "color": "#FFFFFF"
+     }
+    ],
+    "small": [
+     {
+      "show": "day",
+      "box": [
+       10,
+       30,
+       70,
+       46
+      ],
+      "size": 50,
+      "sizeSingle": 58,
+      "isRough": true,
+      "align": "leading"
+     },
+     {
+      "show": "weekday",
+      "box": [
+       14,
+       11,
+       80,
+       17
+      ],
+      "size": 13,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       100,
+       11,
+       56,
+       17
+      ],
+      "text": "Th. {tháng}",
+      "size": 12.5,
+      "weight": "bold",
+      "align": "trailing",
+      "isCorner": true,
+      "part": "month"
+     },
+     {
+      "show": "strip",
+      "box": [
+       -10,
+       120,
+       190,
+       60
+      ]
+     },
+     {
+      "show": "mountain",
+      "box": [
+       0,
+       29,
+       170,
+       119
+      ],
+      "size": 39,
+      "accent": "#E9352B"
+     },
+     {
+      "show": "text",
+      "box": [
+       14,
+       120,
+       116,
+       16
+      ],
+      "text": "{ngày âm}.{tháng âm} âm lịch",
+      "size": 12.5,
+      "weight": "black",
+      "align": "leading",
+      "part": "lunar",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "rituals",
+      "box": [
+       134,
+       120,
+       22,
+       16
+      ],
+      "size": 10,
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "note",
+      "box": [
+       14,
+       137,
+       142,
+       20
+      ],
+      "size": 11,
+      "align": "leading",
+      "color": "#FFFFFF"
+     }
+    ]
+   }
+  },
+  {
+   "id": "duxuan",
+   "look": "Du xuân",
+   "figures": "spring",
+   "layout": {
+    "page": [
+     {
+      "show": "text",
+      "box": [
+       22,
+       18,
+       120,
+       22
+      ],
+      "text": "Tháng {tháng}",
+      "size": 17,
+      "weight": "black",
+      "align": "leading",
+      "part": "month"
+     },
+     {
+      "show": "text",
+      "box": [
+       196,
+       18,
+       82,
+       22
+      ],
+      "text": "{năm}",
+      "size": 17,
+      "weight": "black",
+      "align": "trailing",
+      "isCorner": true,
+      "part": "month"
+     },
+     {
+      "show": "redPaper",
+      "box": [
+       20,
+       34,
+       260,
+       230
+      ],
+      "accent": "#E9352B"
+     },
+     {
+      "show": "day",
+      "box": [
+       70,
+       86,
+       160,
+       92
+      ],
+      "size": 102,
+      "sizeSingle": 120,
+      "isRough": true,
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "weekday",
+      "box": [
+       90,
+       180,
+       120,
+       22
+      ],
+      "size": 17,
+      "weight": "black",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "figure",
+      "box": [
+       158,
+       226,
+       130,
+       104
+      ],
+      "align": "bottom"
+     },
+     {
+      "show": "text",
+      "box": [
+       22,
+       254,
+       124,
+       24
+      ],
+      "text": "{tới tết}",
+      "size": 14.5,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       22,
+       278,
+       120,
+       38
+      ],
+      "text": "{ngày âm} tháng\n{tháng âm} âm lịch",
+      "size": 14,
+      "weight": "bold",
+      "align": "leading",
+      "part": "lunar"
+     },
+     {
+      "show": "rituals",
+      "box": [
+       22,
+       318,
+       110,
+       14
+      ],
+      "size": 10
+     },
+     {
+      "show": "wave",
+      "box": [
+       -4,
+       328,
+       308,
+       7
+      ],
+      "size": 3
+     },
+     {
+      "show": "note",
+      "box": [
+       22,
+       341,
+       256,
+       44
+      ],
+      "size": 11.5
+     },
+     {
+      "show": "text",
+      "box": [
+       22.0,
+       390,
+       64.0,
+       27
+      ],
+      "text": "Dương lịch\n{ngày}.{tháng}.{năm}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "month"
+     },
+     {
+      "show": "text",
+      "box": [
+       86.0,
+       390,
+       64.0,
+       27
+      ],
+      "text": "Ngày\n{can chi ngày}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "text",
+      "box": [
+       150.0,
+       390,
+       64.0,
+       27
+      ],
+      "text": "Tháng\n{can chi tháng}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "text",
+      "box": [
+       214.0,
+       390,
+       64.0,
+       27
+      ],
+      "text": "Năm\n{can chi năm}",
+      "size": 9.6,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     }
+    ],
+    "large": [
+     {
+      "show": "redPaper",
+      "box": [
+       8,
+       10,
+       226,
+       214
+      ],
+      "accent": "#E9352B"
+     },
+     {
+      "show": "day",
+      "box": [
+       50,
+       64,
+       142,
+       86
+      ],
+      "size": 94,
+      "sizeSingle": 112,
+      "isRough": true,
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "weekday",
+      "box": [
+       66,
+       152,
+       110,
+       20
+      ],
+      "size": 16,
+      "weight": "black",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       236,
+       20,
+       106,
+       22
+      ],
+      "text": "Tháng {tháng}",
+      "size": 17,
+      "weight": "black",
+      "align": "trailing",
+      "part": "month"
+     },
+     {
+      "show": "text",
+      "box": [
+       236,
+       42,
+       106,
+       20
+      ],
+      "text": "{năm}",
+      "size": 15,
+      "weight": "bold",
+      "align": "trailing",
+      "isCorner": true,
+      "part": "month"
+     },
+     {
+      "show": "figure",
+      "box": [
+       204,
+       72,
+       150,
+       152
+      ],
+      "align": "bottom"
+     },
+     {
+      "show": "text",
+      "box": [
+       24,
+       238,
+       158,
+       24
+      ],
+      "text": "{tới tết}",
+      "size": 16,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       186,
+       238,
+       154,
+       24
+      ],
+      "text": "{ngày âm} tháng {tháng âm} âm lịch",
+      "size": 14,
+      "weight": "black",
+      "align": "trailing",
+      "part": "lunar"
+     },
+     {
+      "show": "wave",
+      "box": [
+       -6,
+       222,
+       376,
+       7
+      ],
+      "size": 3
+     },
+     {
+      "show": "note",
+      "box": [
+       24,
+       268,
+       316,
+       60
+      ],
+      "size": 13
+     },
+     {
+      "show": "text",
+      "box": [
+       24.0,
+       342,
+       79.0,
+       27
+      ],
+      "text": "Dương lịch\n{ngày}.{tháng}.{năm}",
+      "size": 10.4,
+      "weight": "bold",
+      "align": "center",
+      "part": "month"
+     },
+     {
+      "show": "text",
+      "box": [
+       103.0,
+       342,
+       79.0,
+       27
+      ],
+      "text": "Ngày\n{can chi ngày}",
+      "size": 10.4,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "text",
+      "box": [
+       182.0,
+       342,
+       79.0,
+       27
+      ],
+      "text": "Tháng\n{can chi tháng}",
+      "size": 10.4,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     },
+     {
+      "show": "text",
+      "box": [
+       261.0,
+       342,
+       79.0,
+       27
+      ],
+      "text": "Năm\n{can chi năm}",
+      "size": 10.4,
+      "weight": "bold",
+      "align": "center",
+      "part": "canChi"
+     }
+    ],
+    "medium": [
+     {
+      "show": "redPaper",
+      "box": [
+       4,
+       4,
+       170,
+       162
+      ],
+      "accent": "#E9352B"
+     },
+     {
+      "show": "day",
+      "box": [
+       38,
+       46,
+       102,
+       62
+      ],
+      "size": 68,
+      "sizeSingle": 80,
+      "isRough": true,
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "weekday",
+      "box": [
+       48,
+       110,
+       82,
+       16
+      ],
+      "size": 12.5,
+      "weight": "black",
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "text",
+      "box": [
+       182,
+       16,
+       80,
+       20
+      ],
+      "text": "Tháng {tháng}",
+      "size": 15,
+      "weight": "black",
+      "align": "leading",
+      "part": "month"
+     },
+     {
+      "show": "text",
+      "box": [
+       182,
+       37,
+       84,
+       34
+      ],
+      "text": "{ngày âm} tháng\n{tháng âm} âm lịch",
+      "size": 12.5,
+      "weight": "bold",
+      "align": "leading",
+      "part": "lunar"
+     },
+     {
+      "show": "text",
+      "box": [
+       182,
+       76,
+       76,
+       34
+      ],
+      "text": "{tới tết}",
+      "size": 12,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "figure",
+      "box": [
+       266,
+       20,
+       90,
+       94
+      ],
+      "align": "bottom"
+     },
+     {
+      "show": "wave",
+      "box": [
+       176,
+       113,
+       200,
+       5
+      ],
+      "size": 2.4
+     },
+     {
+      "show": "note",
+      "box": [
+       182,
+       121,
+       168,
+       38
+      ],
+      "size": 11.5,
+      "align": "leading"
+     }
+    ],
+    "small": [
+     {
+      "show": "weekday",
+      "box": [
+       14,
+       11,
+       80,
+       16
+      ],
+      "size": 12.5,
+      "weight": "black",
+      "align": "leading"
+     },
+     {
+      "show": "text",
+      "box": [
+       100,
+       11,
+       56,
+       16
+      ],
+      "text": "Th. {tháng}",
+      "size": 12.5,
+      "weight": "bold",
+      "align": "trailing",
+      "isCorner": true,
+      "part": "month"
+     },
+     {
+      "show": "redPaper",
+      "box": [
+       4,
+       26,
+       96,
+       90
+      ],
+      "accent": "#E9352B"
+     },
+     {
+      "show": "day",
+      "box": [
+       20,
+       50,
+       64,
+       42
+      ],
+      "size": 40,
+      "sizeSingle": 48,
+      "isRough": true,
+      "color": "#FFFFFF"
+     },
+     {
+      "show": "figure",
+      "box": [
+       94,
+       34,
+       68,
+       78
+      ],
+      "align": "bottom"
+     },
+     {
+      "show": "wave",
+      "box": [
+       -6,
+       111,
+       182,
+       5
+      ],
+      "size": 2.4
+     },
+     {
+      "show": "text",
+      "box": [
+       14,
+       119,
+       116,
+       16
+      ],
+      "text": "{ngày âm}.{tháng âm} âm lịch",
+      "size": 12.5,
+      "weight": "black",
+      "align": "leading",
+      "part": "lunar"
+     },
+     {
+      "show": "rituals",
+      "box": [
+       134,
+       119,
+       22,
+       16
+      ],
+      "size": 10
+     },
+     {
+      "show": "note",
+      "box": [
+       14,
+       135,
+       142,
+       20
+      ],
+      "size": 11,
+      "align": "leading"
+     }
+    ]
+   }
+  }
+ ]
+}
